@@ -7,9 +7,9 @@ Lean 4.34.1 formalization, local twist sieve, Jacobian arithmetic verification, 
 ## Overview & Theorem Correspondence
 
 We formalize the arithmetic of the infinite genus-$m+3$ hyperelliptic family
-$$C_m : y^2 = (x^4 + 1)(x^{2m} - 1)^2 + 1 \quad (m \ge 1),$$
+$$C_m : y^2 = (1 + x^{2m}(x^4 + 1))(x^4 + 1) \quad (m \ge 1),$$
 together with the genus-$2$ sextic companion
-$$H : y^2 = (x^4 + 1)(x - 1)^2 + 1 = x^6 - 2x^5 + x^4 + x^2 - 2x + 2,$$
+$$H : y^2 = (x^2 + 2x + 2)(x^4 + 1) = x^6 + 2x^5 + 2x^4 + x^2 + 2x + 2,$$
 their étale double covers $D_d$ and auxiliary quotient curves $B : v^2 = x^4 + 1$ and $E : Y^2 = X^3 - 4X$.
 
 | Paper Result | Verification Tier | Lean Module(s) & Key Endpoints |

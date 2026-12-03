@@ -7,7 +7,7 @@ This document records the exact boundary between kernel-proved mathematics, publ
 All results in this tier depend on **no external axioms** whatsoever (`[]` for `SectionQuarticCounts`; at most `[propext, Classical.choice, Quot.sound]` for the remaining modules):
 
 * **`SectionQuarticCounts.lean`**: Zero-axiom finite-field point counts `(6, 30)`, `(12, 54)`, `(12, 142)` on $H$ over $\mathbb{F}_p, \mathbb{F}_{p^2}$ for $p \in \{5, 7, 11\}$.
-* **`SectionQuartic.lean`**: Affine primitive divisibility identity and complete affine rational point classification on $y^2 = (x^4+1)(x^{2m}-1)^2 + 1$.
+* **`SectionQuartic.lean`**: Affine primitive divisibility identity and complete affine rational point classification on $y^2 = (1 + x^{2m}(x^4 + 1))(x^4 + 1)$.
 * **`SectionQuarticModels.lean`**:
   * Bezout coprimality `bezout_f_g`, squarefreeness of $f_m$ over $\mathbb{C}$ (`fPoly_no_multiple_complex_root`), and smooth infinity charts (`infinity_chart_Cm`, `infinity_chart_H`).
   * Étale double covers $\pi_d : D_d \to X$, deck involution $\sigma$ (fixed-point-free over every field of characteristic $\neq 2$), twist rescaling (`rescaleCover_*`), and fiber-lift equivalence (`fiber_lift_Cm`, `fiber_lift_H`).
