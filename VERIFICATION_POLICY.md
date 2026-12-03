@@ -26,4 +26,4 @@ The fresh-kernel verifier `section-quartic-kernel-check.py` refuses to proceed u
 2. Signed receipt JSON files and `.lock` leases are gitignored (`section-quartic-*-receipt.json*`) so local receipt generation leaves `git status --short` clean.
 3. Read-only inspection validates receipts with `verify_verification_receipt` without executing external processes.
 4. Generating or refreshing a receipt uses `run_or_reuse_verification`, which acquires an exclusive `.lock` lease checked by `section-quartic-kernel-check.py` (`lease["pid"] == os.getppid()` and `lease["receipt_id"] == policy["receipt_id"]`).
-5. Every file in `section-quartic-reference-gates.json` and `section-quartic-reference-gate-evidence.json` locks `SectionQuarticReferenceStatements.lean` by exact SHA-256 (`a08e96b67f0707c2d22710f0df371af06c651d2b573d44cc8c9e201e1f347c20`).
+5. Every file in `section-quartic-reference-gates.json` and `section-quartic-reference-gate-evidence.json` locks `SectionQuarticReferenceStatements.lean` by exact SHA-256 (`66ab23a06f524c0c3ba379a552d8f411f8379bb7699da7cfe840636e56e2c64e`).

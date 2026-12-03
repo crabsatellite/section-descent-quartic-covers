@@ -176,10 +176,10 @@ def Stoll2007Prop517Errata2017Statement (S : SmoothCurveEtaleSetup) : Prop :=
         P ∈ S.mapAdelicCoverH q '' S.fsol (S.dCoverH q))
 
 /--
-**Reference Gate `RG-HARARI-STIX-2012-STIX-2015-SELMER`** (`published`, Harari–Stix 2012 Thm 1.1 /
-Stix 2015 Cor 5.4):
+**Reference Gate `RG-HARARI-STIX-2012-STIX-2015-SELMER`** (`published`, Harari–Stix 2012 Thm 2.1
+and Remark 2.2(1), together with Stix 2015 Cor 5):
 For a smooth projective curve `C / ℚ` of genus `≥ 2`, if `C(𝔸_ℚ)_•^{f-cov} = δ(C(ℚ))`, then the
-abelianized Selmer-section map `C(ℚ) → Sec_Sel(C/ℚ)` is bijective.
+point-to-Selmer-section map `C(ℚ) → Sec_Sel(C/ℚ)` for the full étale fundamental group is bijective.
 -/
 def HarariStixSelmerStatement (S : SmoothCurveEtaleSetup) : Prop :=
   ∀ C : S.CurveObj, 2 ≤ S.genus C → S.fcov C = Set.range (S.adelicDiag C) →

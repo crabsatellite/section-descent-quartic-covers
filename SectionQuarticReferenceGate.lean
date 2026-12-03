@@ -15,7 +15,7 @@ This module instantiates the seven Reference Gate axioms against the interfaces 
    - `Cm_selmer_sections_bijective_refGated`
    - `H_selmer_sections_bijective_refGated`
 3. **Tier 3 (All continuous global sections — adds ONLY Atlas #45 Theorem 1.1)**:
-   - `atlas45_global_criterion_over_Q_refGated` (proves Atlas #45 Prop 8.1 + Thm 8.2 over `ℚ`)
+   - `atlas45_global_criterion_over_Q_refGated` (models the implication of Atlas #45 Thm 8.2 over `ℚ`)
    - `Cm_all_sections_bijective_refGated`
    - `H_all_sections_bijective_refGated`
 -/
@@ -203,10 +203,10 @@ theorem H_selmer_sections_bijective_refGated :
 /-! ## Tier 3: Continuous Global Sections (Adds ONLY Atlas #45 Theorem 1.1 Preprint Gate) -/
 
 /--
-**Atlas #45 Proposition 8.1 & Theorem 8.2 proved over `ℚ` inside Lean**:
-Given a smooth curve `C / ℚ` of genus `≥ 2` satisfying `C(𝔸_ℚ)_•^{f-cov} = δ(C(ℚ))`,
-`RG-ATLAS45-2026-PADIC-SECTION-THM-1-1` implies that every global section is Selmer (Prop 8.1) and
-therefore `κ_C : C(ℚ) → Sec(C/ℚ)` is bijective (Thm 8.2).
+**Modeled implication of Atlas #45 Theorem 8.2 over `ℚ`**:
+Given the modeled finite-cover descent equality for a curve of genus `≥ 2`, the setup,
+the Selmer gate, and the local p-adic gate imply that each modeled global section is
+Selmer and that the modeled point-section map is bijective.
 -/
 theorem atlas45_global_criterion_over_Q_refGated
     (C : S.CurveObj) (hg : 2 ≤ S.genus C)
