@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[a4paper,hmargin=1in,vmargin=0.88in]{geometry}
-\usepackage{amssymb,mathtools,booktabs,array}
+\usepackage{amssymb,mathtools,booktabs,array,placeins}
 \usepackage[hyphens]{url}
 \usepackage[hidelinks]{hyperref}
 \setlength{\emergencystretch}{3em}
@@ -41,6 +41,10 @@
 \author{Alex Chengyu Li}
 \date{December 2026}
 \subjclass[2020]{Primary 11G30; Secondary 14G05, 14H30}
+\hypersetup{
+  pdftitle={Finite Descent and Global Sections on Hyperelliptic Curves with Quartic Double Covers},
+  pdfauthor={Alex Chengyu Li}
+}
 
 \begin{abstract}
 Fix the base field $\Q$ and set $g(x)=x^4+1$, $f_m(x)=1+x^{2m}g(x)$ for each
@@ -105,16 +109,17 @@ connected curve $X$ of genus at least~$2$ over a number field $K$, every
 continuous splitting of the arithmetic étale fundamental exact sequence should
 arise from a unique $K$-rational point, up to conjugation by the geometric
 fundamental group. A systematic strategy on special curves, developed by
-Stoll~\cite{Stoll2007,Stoll2017Errata}, combines Harari--Stix's descent
-characterization of Galois sections~\cite{HarariStix2012} with Stix's
-finite-support theorem~\cite{Stix2015} and finite descent obstructions. Recall
+Stoll~\cite{Stoll2007,Stoll2017Errata}, uses finite descent obstructions.
+The connection to Galois sections uses Harari--Stix's descent
+characterization~\cite{HarariStix2012} and Stix's finite-support
+theorem~\cite{Stix2015}. Recall
 that for an abelian variety $A/K$, its Tate--Shafarevich group
 \[
  \Sha(A/K)=\ker\!\left(H^1(K,A)\longrightarrow\prod_{v} H^1(K_v,A)\right)
 \]
 classifies isomorphism classes of locally trivial $A$-torsors over $K$, and
-$\Sha(A/K)_{\mathrm{div}}$ denotes its maximal divisible subgroup (the elements
-divisible by every positive integer $n$ inside $\Sha(A/K)$). When $X$ admits a nonconstant $K$-morphism to an abelian variety $A/K$ with
+$\Sha(A/K)_{\mathrm{div}}$ denotes its maximal divisible subgroup.
+When $X$ admits a nonconstant $K$-morphism to an abelian variety $A/K$ with
 $A(K)$ finite and $\Sha(A/K)_{\mathrm{div}}=0$, Stoll's abelian descent
 criterion reduces the abelian finite-descent locus of $X$ (defined in
 Section~\ref{sec:defs}) to $X(K)$.
@@ -122,8 +127,8 @@ Section~\ref{sec:defs}) to $X(K)$.
 Many hyperelliptic curves $X/\Q$ admit no nonconstant $\Q$-morphism to an
 abelian variety with finite Mordell--Weil group, yet admit an unramified double
 cover whose global twists can be tested against a rank-zero elliptic curve.
-This mechanism was introduced for rational points by
-Flynn~\cite[Section~6]{Flynn2000} on the genus-$2$ curve $y^2=(x^2+1)(x^4+1)$
+Flynn~\cite[Section~6]{Flynn2000} uses this mechanism to determine rational
+points on the genus-$2$ curve $y^2=(x^2+1)(x^4+1)$
 (where two twists $d\in\{1,2\}$ survive locally and the Jacobian is isogenous
 over $\Q$ to a product of two rank-$1$ elliptic curves; see
 Poonen~\cite[Section~8.3, eq.~(8.3.1)]{Poonen2017}
@@ -251,12 +256,14 @@ $\rho^\xi\colon Y^\xi(\A_\Q)_\bullet\to X(\A_\Q)_\bullet$. Write:
 \end{itemize}
 Because every $a\in X(\Q)$ lifts to a $\Q$-point on the twist $Y^{[Y_a]}$, the
 definitions yield the chain of inclusions
+% scope-claim-begin: quartic-eq-descent-chain
 \begin{equation}\label{eq:descent-chain}
  \delta(X(\Q))\subseteq X(\A_\Q)_\bullet^{\fcov}
  \subseteq X(\A_\Q)_\bullet^{\fsol}
  \subseteq X(\A_\Q)_\bullet^{\fab}
  \subseteq X(\A_\Q)_\bullet.
 \end{equation}
+% scope-claim-end: quartic-eq-descent-chain
 
 \paragraph{Galois sections and Selmer sections.}
 Choose a geometric base point $\bar{x}\colon\Spec\overline{\Q}\to X$. The
@@ -264,12 +271,14 @@ arithmetic étale fundamental group $\pi_1(X,\bar{x})$~\cite[Expos\'e~V and
 Expos\'e~IX]{GrothendieckSGA1} (the profinite automorphism group of the fiber
 functor on finite étale covers of $X$ at $\bar{x}$) fits into the short exact
 sequence of profinite groups
+% scope-claim-begin: quartic-eq-fun-seq
 \begin{equation}\label{eq:fun-seq}
  1\longrightarrow \pi_1(X_{\overline{\Q}},\bar{x})
  \longrightarrow \pi_1(X,\bar{x})
  \longrightarrow G_\Q
  \longrightarrow 1.
 \end{equation}
+% scope-claim-end: quartic-eq-fun-seq
 For any field $K/\Q$ with algebraic closure $\overline{K}$ and any smooth
 proper geometrically connected curve $Z/K$ with geometric base point $\bar{z}$,
 write $\Sec(Z/K)$ for the set of continuous group homomorphisms $s\colon
@@ -322,6 +331,7 @@ $H$ & $2$ & $\{\infty_+,\infty_-\}$ & $\delta(H(\Q))$ \\
 \end{tabular}
 \end{table}
 
+% scope-claim-begin: quartic-thm-unconditional
 \begin{theorem}[Unconditional rational points, finite descent, and Selmer sections]\label{thm:unconditional}
 Let $X$ be either $C_m$ (for any integer $m\ge 1$) or $H$.
 \begin{enumerate}
@@ -330,7 +340,7 @@ Let $X$ be either $C_m$ (for any integer $m\ge 1$) or $H$.
   C_m(\Q)=\{(0,1),(0,-1),\infty_+,\infty_-\},\qquad
   H(\Q)=\{\infty_+,\infty_-\}.
  \]
- \item[\textup{(b)}] \emph{Finite descent} (via Tunnell~\cite{Tunnell1983}, Gross--Zagier--Kolyvagin~\cite{GrossZagier1986,Kolyvagin1990}, and Stoll~\cite{Stoll2007,Stoll2017Errata}):
+ \item[\textup{(b)}] \emph{Finite descent} (via Tunnell~\cite{Tunnell1983}, Gross--Zagier--Kolyvagin~\cite{GrossZagier1986,Kolyvagin1989}, and Stoll~\cite{Stoll2007,Stoll2017Errata}):
  \[
   X(\A_\Q)_\bullet^{\fcov}=X(\A_\Q)_\bullet^{\fsol}=\delta(X(\Q)).
  \]
@@ -340,6 +350,7 @@ Let $X$ be either $C_m$ (for any integer $m\ge 1$) or $H$.
  \]
 \end{enumerate}
 \end{theorem}
+% scope-claim-end: quartic-thm-unconditional
 
 For a smooth projective curve $X/\Q$ of genus $g_X$, its \emph{Jacobian variety}
 $J=\Jac(X)$ is the $g_X$-dimensional abelian variety over $\Q$ parametrizing
@@ -350,6 +361,7 @@ genus-$2$ curve $H$, Theorem~\ref{thm:unconditional} cannot be obtained by
 mapping $H$ directly to any abelian variety over $\Q$ with finite
 Mordell--Weil group.
 
+% scope-claim-begin: quartic-thm-jacobian
 \begin{theorem}[$\Q$-simplicity and positive rank of $\Jac(H)$]\label{thm:jacobian}
 Let $J=\Jac(H)$ be the Jacobian variety of $H$ over $\Q$.
 \begin{enumerate}
@@ -358,17 +370,19 @@ Let $J=\Jac(H)$ be the Jacobian variety of $H$ over $\Q$.
  \item[\textup{(c)}] Every $\Q$-morphism $H\to A$ to an abelian variety $A/\Q$ with $A(\Q)$ finite is constant.
 \end{enumerate}
 \end{theorem}
+% scope-claim-end: quartic-thm-jacobian
 
 To pass from Selmer sections $\Sec_{\mathrm{Sel}}(X/\Q)$ in
 Theorem~\ref{thm:unconditional}(c) to all continuous splittings $\Sec(X/\Q)$,
 one needs to know that every local $p$-adic section comes from a local point
 (the corresponding statement at the real place $v=\infty$ already holds
-unconditionally by the real section theorem~\cite{Mochizuki2003,Stix2013Book,BrescianiVistoli2020}).
+unconditionally by the real section theorem~\cite{Mochizuki2003,BrescianiVistoli2020}).
 That local $p$-adic surjectivity statement is proved in OpenAI's October~2026
 preprint~\cite[Theorem~1.1]{OpenAI2026PadicSection}. Combining
 Theorem~\ref{thm:unconditional} with that preprint yields the conditional
 classification of all global sections.
 
+% scope-claim-begin: quartic-thm-sections-conditional
 \begin{theorem}[Conditional classification of all global sections]\label{thm:sections-conditional}
 Assume Theorem~1.1 of OpenAI~\cite{OpenAI2026PadicSection} holds for $C_m$
 and $H$ at every prime $p$. Then $\Sec(X/\Q)=\Sec_{\mathrm{Sel}}(X/\Q)$, and
@@ -380,13 +394,15 @@ $X=C_m$ ($m\ge 1$) and for $X=H$. Explicitly,
  \Sec(H/\Q)=\{[s_{\infty_+}],[s_{\infty_-}]\}.
 \]
 \end{theorem}
+% scope-claim-end: quartic-thm-sections-conditional
 
+% scope-claim-begin: quartic-rem-separation
 \begin{remark}\label{rem:separation}
 The three section and descent layers use strictly nested upstream hypotheses:
 Theorem~\ref{thm:unconditional}(a) uses only elementary arithmetic (Fermat's
 infinite descent) and Proposition~\ref{prop:local-twists};
 Theorem~\ref{thm:unconditional}(b) (finite descent) adds Tunnell's
-theorem~\cite{Tunnell1983}, Gross--Zagier--Kolyvagin~\cite{GrossZagier1986,Kolyvagin1990}
+theorem~\cite{Tunnell1983}, Gross--Zagier--Kolyvagin~\cite{GrossZagier1986,Kolyvagin1989}
 for finiteness of $\Sha(E/\Q)$, and Stoll's finite-descent theorems with his
 2017 errata~\cite{Stoll2007,Stoll2017Errata};
 Theorem~\ref{thm:unconditional}(c) (Selmer sections) adds Harari--Stix~\cite{HarariStix2012},
@@ -399,6 +415,7 @@ Both Theorem~\ref{thm:unconditional}(b) and Theorem~\ref{thm:jacobian} leave
 open the exact Mordell--Weil rank of $\Jac(H)$ as well as the pure abelian
 descent locus $X(\A_\Q)_\bullet^{\fab}$ for $C_m$ and $H$.
 \end{remark}
+% scope-claim-end: quartic-rem-separation
 
 \paragraph{Proof overview.}
 Write $F=f_m$ (for $C_m$) or $F=h$ (for $H$), so that $X$ has affine model
@@ -414,7 +431,7 @@ smooth projective quartic curve $B\colon v^2=x^4+1$, which is isomorphic over
 $\Q$ to the congruent-number elliptic curve $E\colon Y^2=X^3-4X$. Fermat's
 infinite descent gives $E(\Q)=E[2](\Q)$, Tunnell's weight-$3/2$
 theorem~\cite{Tunnell1983} establishes nonvanishing of the Hasse--Weil
-$L$-function of $E$ at $s=1$, and Gross--Zagier--Kolyvagin~\cite{GrossZagier1986,Kolyvagin1990}
+$L$-function of $E$ at $s=1$, and Gross--Zagier--Kolyvagin~\cite{GrossZagier1986,Kolyvagin1989}
 gives finiteness of $\Sha(E/\Q)$. Stoll's abelian descent criterion~\cite[Proposition~8.5
 and Theorem~8.6]{Stoll2007} then collapses $D_1(\A_\Q)_\bullet^{\fab}$ (and
 hence $D_1(\A_\Q)_\bullet^{\fcov}$ and $D_1(\A_\Q)_\bullet^{\fsol}$) to
@@ -469,10 +486,13 @@ $\Res(A,B)$ is the determinant of the $(r+s)\times(r+s)$ Sylvester matrix
 formed from the coefficients of $A$ and $B$; expanding this determinant modulo
 $A$ and $B$ (or clearing denominators in the Euclidean algorithm) yields an
 integer Bézout identity: there exist polynomials $M_1,M_2\in\Z[x]$ such that
+% scope-claim-begin: quartic-eq-bezout
 \begin{equation}\label{eq:bezout}
  M_1(x)A(x)+M_2(x)B(x)=\Res(A,B)\qquad\text{in }\Z[x].
 \end{equation}
+% scope-claim-end: quartic-eq-bezout
 
+% formal-claim-begin: quartic-lem-separable
 \begin{lemma}[Separability and coprimality]\label{lem:separable}
 Set $g(x)=x^4+1$, $f_m(x)=1+x^{2m}g(x)$ for $m\ge 1$, and $h(x)=x^2+2x+2$.
 \begin{enumerate}
@@ -488,15 +508,19 @@ Set $g(x)=x^4+1$, $f_m(x)=1+x^{2m}g(x)$ for $m\ge 1$, and $h(x)=x^2+2x+2$.
  Consequently $hg$ is monic and separable of degree $6$.
 \end{enumerate}
 \end{lemma}
+% formal-claim-end: quartic-lem-separable
 
+% scope-claim-begin: quartic-lem-separable-proof
 \begin{proof}
 (a) Since $g$ is monic of degree $4$ with $g'(x)=4x^3$, the roots of $g$ in
 $\C$ are the four primitive $8$-th roots of unity, which are distinct and
 nonzero. Their product is $g(0)=1$, so $\Res(g,g')=4^4\prod_{g(\zeta)=0}\zeta^3=256$
 and $\Disc(g)=(-1)^{4\cdot 3/2}\Res(g,g')=256\neq 0$. Next,
+% formal-claim-begin: quartic-eq-fm-bezout
 \begin{equation}\label{eq:fm-bezout}
  f_m(x)-x^{2m}g(x)=1.
 \end{equation}
+% formal-claim-end: quartic-eq-fm-bezout
 Thus at each of the four roots $\zeta$ of $g$, we have $f_m(\zeta)=1$, so
 $\Res(g,f_m)=\prod_{g(\zeta)=0} f_m(\zeta)=1$. Because both degrees $4$ and
 $2m+4$ are even, $\Res(f_m,g)=\Res(g,f_m)=1$, and $f_m,g$ have no common root
@@ -518,9 +542,11 @@ and share no root, $f_m g$ is monic and separable of degree $(2m+4)+4=2m+8$.
 
 (b) We have $\Disc(h)=2^2-4\cdot 1\cdot 2=-4$. A direct polynomial
 multiplication gives
+% formal-claim-begin: quartic-eq-hg-bezout
 \begin{equation}\label{eq:hg-bezout}
  (x^2-2x+2)(x^2+2x+2)-(x^4+1)=(x^2+2)^2-4x^2-x^4-1=3.
 \end{equation}
+% formal-claim-end: quartic-eq-hg-bezout
 The roots of $h$ are $-1\pm i$, at which $(-1\pm i)^4=-4$, so $g(-1\pm i)=-3$
 and $\Res(h,g)=(-3)(-3)=9$. Since $h$ and $g$ have even degrees,
 $\Res(g,h)=\Res(h,g)=9$. Therefore $hg$ is separable of degree $2+4=6$, and
@@ -528,6 +554,7 @@ $\Res(g,h)=\Res(h,g)=9$. Therefore $hg$ is separable of degree $2+4=6$, and
  \Disc(hg)=\Disc(h)\Disc(g)\Res(h,g)^2=(-4)\cdot 256\cdot 9^2=-82944=-2^{10}\cdot 3^4.\qedhere
 \]
 \end{proof}
+% scope-claim-end: quartic-lem-separable-proof
 
 From now on, let $F$ denote either $f_m$ (with $m\ge 1$) or $h$, put
 $e=\frac{1}{2}\deg F$ (so $e=m+2$ for $C_m$ and $e=1$ for $H$), and let $X/\Q$
@@ -554,6 +581,7 @@ classes in $\Q^\times/\Q^{\times 2}$. Every class in $\Q^\times/\Q^{\times 2}$
 has a unique representative $d\in\Z\setminus\{0\}$ that is \emph{signed
 squarefree}, meaning $v_p(d)\in\{0,1\}$ for every prime $p$ (so $d=\pm\prod p$).
 
+% scope-claim-begin: quartic-prop-covers
 \begin{proposition}[Smooth projective double covers and twists]\label{prop:covers}
 For each signed squarefree integer $d\in\Z\setminus\{0\}$, define $D_d/\Q$ by
 gluing the two affine varieties
@@ -584,7 +612,9 @@ morphism $\rho_d\colon D_d\to X$ by
  attached to $v^2=x^4+1$.
 \end{enumerate}
 \end{proposition}
+% scope-claim-end: quartic-prop-covers
 
+% formal-claim-begin: quartic-prop-covers-proof
 \begin{proof}
 (a) On the overlap $x\neq 0$, $(dUV)^2=\widetilde{F}(t)\widetilde{g}(t)$, and
 $t^{e+2}(duv)=d(t^e u)(t^2 v)=dUV$, so the gluing map and $\rho_d$ are
@@ -672,7 +702,9 @@ $\Spec\Q[t,V]/(V^2-(1+t^4))$ consistently with $V=t^2 v$. Because
 $K(\sqrt{F},\sqrt{g})$ has degree~$2$ over $K(\sqrt{g})$, $q$ is a finite
 morphism of degree~$2$.
 \end{proof}
+% formal-claim-end: quartic-prop-covers-proof
 
+% formal-claim-begin: quartic-rem-rescaling
 \begin{remark}\label{rem:rescaling}
 Over any field extension $L/\Q$ and for any $d_1,d_2\in L^\times$ with
 $d_2=c^2 d_1$ ($c\in L^\times$), the curves $D_{d_1}$ and $D_{d_2}$ (defined
@@ -684,6 +716,7 @@ van~Bommel, Maistret, Shi, and Sutherland~\cite{vanBommelEtAl2026}
 (\texttt{hyp\_prym\_output.txt.gz}, lines~20842--20843); the explicit
 coordinate change is verified in Section~\ref{sec:literature}.
 \end{remark}
+% formal-claim-end: quartic-rem-rescaling
 
 \section{Local Solubility of Twists at Every Place}\label{sec:local}
 
@@ -694,6 +727,7 @@ then there exists a unique root $\alpha\in\Z_p$ of $P$ with
 $v_p(\alpha-a_0) \ge v_p(P(a_0))-v_p(P'(a_0))$ (in particular, if $P(a_0)\equiv
 0\pmod p$ and $P'(a_0)\not\equiv 0\pmod p$, then $\alpha\equiv a_0\pmod p$).
 
+% scope-claim-begin: quartic-prop-local-twists
 \begin{proposition}[Complete local solubility classification for $D_d$]\label{prop:local-twists}
 Let $X$ be either $C_m$ ($m\ge 1$) or $H$, and let $d\in\Z\setminus\{0\}$ be
 a signed squarefree integer.
@@ -710,7 +744,9 @@ a signed squarefree integer.
  \item[\textup{(f)}] Globally, $D_d(\A_\Q)_\bullet\neq\varnothing$ if and only if $d=1$.
 \end{enumerate}
 \end{proposition}
+% scope-claim-end: quartic-prop-local-twists
 
+% formal-claim-begin: quartic-prop-local-twists-proof
 \begin{proof}
 (a) On $V_{d,\infty}$, the fiber over $t=0$ is defined by $dU^2=1$ and
 $dV^2=1$, which has a solution $(U,V)\in K^2$ if and only if $d\in K^{\times 2}$.
@@ -839,7 +875,9 @@ $p\nmid d$ by part~(c). Since $d$ is a nonzero signed squarefree integer, this f
 part~(d) independently rules out $d\not\equiv 1\pmod 8$ at $p=2$). Conversely, part~(a) gives $D_1(\Q)\neq\varnothing$,
 hence $D_1(\A_\Q)_\bullet\neq\varnothing$.
 \end{proof}
+% formal-claim-end: quartic-prop-local-twists-proof
 
+% formal-claim-begin: quartic-rem-local-sol-example
 \begin{remark}\label{rem:local-sol-example}
 In Proposition~\ref{prop:local-twists}(e), non-square unit classes can indeed be
 locally soluble at odd primes. For instance, on $X=H$ at $p=3$,
@@ -849,6 +887,7 @@ $\epsilon=2\in\Z_3^\times$ and $a=1$ yields $h(1)=5\equiv 2\pmod 3$ and
 $g(1)=2\pmod 3$, so $h(1)/2\equiv g(1)/2\equiv 1\pmod 3$, and indeed
 $D_2(\Q_3)\neq\varnothing$.
 \end{remark}
+% formal-claim-end: quartic-rem-local-sol-example
 
 \section{The Quartic Target, Rational Points, and Tate--Shafarevich Finiteness}\label{sec:rational-points}
 
@@ -856,6 +895,7 @@ We next determine the rational points and arithmetic invariants of the target
 curve $B\colon v^2=x^4+1$ appearing in Proposition~\ref{prop:covers}(c), and
 prove Theorem~\ref{thm:unconditional}(a).
 
+% scope-claim-begin: quartic-lem-b-to-e
 \begin{lemma}[Elliptic isomorphism and arithmetic of $B$]\label{lem:B-to-E}
 Let $B/\Q$ be the smooth projective curve attached to $v^2=x^4+1$, with
 points at infinity $\infty_{B,\pm}$ characterized by $t^2 v=\pm 1$ at $t=1/x=0$,
@@ -886,7 +926,9 @@ and identity $O=[0:1:0]$.
  trivial.
 \end{enumerate}
 \end{lemma}
+% scope-claim-end: quartic-lem-b-to-e
 
+% formal-claim-begin: quartic-lem-b-to-e-proof
 \begin{proof}
 (a) On the open locus $x\neq 0$, $v\neq -1$ of $B$, setting $X=2(v+1)/x^2$
 and $Y=2X/x=4(v+1)/x^3$ gives
@@ -945,7 +987,7 @@ Tunnell~\cite{Tunnell1983}. Let $L(E,s)$ denote its Hasse--Weil $L$-series
 multiplication by $\Z[i]$ and is modular). By Theorem~3 of
 Tunnell~\cite{Tunnell1983} (the even-$n$ branch, applied with odd squarefree
 parameter $d_{\mathrm{T}}=1$, noting that $E^{(2)}$ is the quadratic twist of
-$Y^2=X^3-X$ by $2$), the central value $L(E,1)$ is a nonzero positive multiple
+$Y^2=X^3-X$ by $2$), the central value $L(E,1)$ is a positive multiple
 of $b(1)^2$, where $b(1)$ is the coefficient of $q^1$ in the weight-$3/2$
 modular form
 \[
@@ -953,16 +995,19 @@ modular form
  = q + O(q^5).
 \]
 Since $b(1)=1\neq 0$, we have $L(E,1)>0$. By the Gross--Zagier--Kolyvagin
-theorem~\cite{GrossZagier1986,Kolyvagin1990} for modular elliptic curves over
-$\Q$ with $L(E,1)\neq 0$, the Tate--Shafarevich group $\Sha(E/\Q)$ is finite
-(see also Stoll~\cite[Theorem~8.6]{Stoll2007}, which explicitly records this
-proved case). Consequently $\Sha(E/\Q)_{\mathrm{div}}=0$.
+theorem~\cite{GrossZagier1986,Kolyvagin1989} for modular elliptic curves over
+$\Q$ with $L(E,1)\neq 0$, the Tate--Shafarevich group $\Sha(E/\Q)$ is finite.
+See Bump--Friedberg--Hoffstein~\cite[Section~0]{BumpFriedbergHoffstein1990}
+for the quadratic-twist nonvanishing input and Stoll~\cite[Theorem~8.6]{Stoll2007}
+for this application. Consequently $\Sha(E/\Q)_{\mathrm{div}}=0$.
 \end{proof}
+% formal-claim-end: quartic-lem-b-to-e-proof
 
 We now prove Theorem~\ref{thm:unconditional}(a) by two complementary routes:
 first by descent from $X$ to $D_1$ and $B$, and second by a direct elementary
 coprime-numerator proof for $C_m$ (which is also formalized in Lean~4).
 
+% formal-claim-begin: quartic-thm-unconditional-a-proof
 \begin{proof}[Proof of Theorem~\ref{thm:unconditional}(a)]
 Let $P\in X(\Q)$. Since $\rho_1\colon D_1\to X$ is a $\mu_2$-torsor
 (Proposition~\ref{prop:covers}(b)), the fiber $(\rho_1)_P$ defines a class
@@ -985,9 +1030,10 @@ $0$ or $\infty$.
  appears in the small-coefficient genus-$2$ experiment of Bruin and
  Stoll~\cite{BruinStoll2008}, where \texttt{Solvable.m} at line~43516 records
  \texttt{Inf} for point existence; see Section~\ref{sec:literature} and
- Stoll~\cite[Section~7.1]{Stoll2011Survey}.)
+ Stoll~\cite[Section~2.2, Example~8]{Stoll2011Survey}.)
 \end{itemize}
 
+% formal-claim-begin: quartic-direct-coprime-proof
 For $C_m$, we also record the direct elementary proof of the affine
 classification. Suppose $(x,y)\in\Q^2$ satisfies $y^2=f_m(x)g(x)$ with $m\ge 1$.
 Since $f_m$ and $g$ are even polynomials, we have $f_m(x)=f_m(|x|)$ and
@@ -1010,7 +1056,9 @@ $\gcd(A,b^{2m+4})=1$. Therefore
 Since $A$ and $B_0$ are positive coprime integers whose product is a square,
 $A=a^4+b^4$ is itself a square $c^2$ ($c\in\Z$). By Fermat's theorem on
 $a^4+b^4=c^2$, $ab=0$; since $b>0$, this gives $a=0$, hence $x=0$ and $y=\pm 1$.
+% formal-claim-end: quartic-direct-coprime-proof
 \end{proof}
+% formal-claim-end: quartic-thm-unconditional-a-proof
 
 \section{Finite Descent, Selmer Sections, and Conditional Global Sections}\label{sec:descent-sections}
 
@@ -1022,6 +1070,7 @@ always identify each citation by author name.
 
 \subsection{Finite descent on the double cover and the base curve}\label{sec:descent}
 
+% scope-claim-begin: quartic-thm-unconditional-b-proof
 \begin{proof}[Proof of Theorem~\ref{thm:unconditional}(b)]
 We carry out the descent argument in two stages, first on $D_1$ and then down
 to $X$, checking every step against Stoll's 2017 errata~\cite{Stoll2017Errata}.
@@ -1053,18 +1102,22 @@ Stoll~\cite[Theorem~8.2]{Stoll2007}, preserving the statement
 of~\cite[Theorem~8.6]{Stoll2007} in full with the real-component factor
 retained in the modified adelic space. By the chain of
 inclusions~\eqref{eq:descent-chain} applied to $D_1$, we obtain
+% scope-claim-begin: quartic-eq-d1-descent
 \begin{equation}\label{eq:D1-descent}
  D_1(\A_\Q)_\bullet^{\fcov}
  = D_1(\A_\Q)_\bullet^{\fsol}
  = D_1(\A_\Q)_\bullet^{\fab}
  = \delta(D_1(\Q)).
 \end{equation}
+% scope-claim-end: quartic-eq-d1-descent
 
 \medskip\noindent\emph{Step 2: Descent from $D_1$ back to $X$.}
 For $*\in\{\fcov,\fsol\}$, we apply Stoll's torsor-lifting formula~\cite[Proposition~5.17]{Stoll2007}:
+% scope-claim-begin: quartic-eq-stoll-517
 \begin{equation}\label{eq:stoll-517}
  X(\A_\Q)_\bullet^* = \bigcup_{[d]\in H^1(\Q,\mu_2)} \rho_d\bigl(D_d(\A_\Q)_\bullet^*\bigr).
 \end{equation}
+% scope-claim-end: quartic-eq-stoll-517
 For $*=\fsol$, Proposition~5.17 of~\cite{Stoll2007} requires the structure group
 $G=\mu_2$ of the torsor $D_1\to X$ to be solvable, which holds because $\mu_2$
 is abelian of order~$2$. Note that~\eqref{eq:stoll-517} asserts that every
@@ -1100,16 +1153,20 @@ Proposition~\ref{prop:local-twists}(f)) gives
 \end{align*}
 Thus $X(\A_\Q)_\bullet^{\fcov}=X(\A_\Q)_\bullet^{\fsol}=\delta(X(\Q))$.
 \end{proof}
+% scope-claim-end: quartic-thm-unconditional-b-proof
 
 \subsection{Selmer sections and conditional full sections}\label{sec:sections}
 
+% scope-claim-begin: quartic-lem-kappa-inj
 \begin{lemma}[Injectivity of the point-section map]\label{lem:kappa-inj}
 Let $X$ be a smooth proper geometrically connected curve of genus $g_X\ge 1$
 over a field $K$ that is either $\Q$ or $\Q_p$ for a prime $p$, and assume
 $X(K)\neq\varnothing$. Then the point-section map $\kappa_X\colon X(K)\to\Sec(X/K)$
 is injective.
 \end{lemma}
+% scope-claim-end: quartic-lem-kappa-inj
 
+% scope-claim-begin: quartic-lem-kappa-inj-proof
 \begin{proof}
 Fix a $K$-rational base point $a_0\in X(K)$ (for our curves $C_m$ and $H$, we
 take $a_0=\infty_+$), let $J=\Jac(X)$ be the Jacobian of $X$, and let
@@ -1122,11 +1179,11 @@ functoriality of the arithmetic fundamental group, pushing forward the
 conjugacy classes $[s_a]$ and $[s_b]$ along $j_*\colon\pi_1(X)\to\pi_1(J)$
 gives $\kappa_J(j(a))=\kappa_J(j(b))$ in $\Sec(J/K)$. For every integer
 $n\ge 1$, because $K$ has characteristic~$0$, the multiplication-by-$n$ isogeny
-$[n]\colon J\to J$ is a finite étale Galois cover with abelian Galois group
-$J[n](\overline{K})$; the corresponding quotient of $\pi_1(J)$ computes the
+$[n]\colon J\to J$ is a finite étale $J[n]$-torsor, with geometric deck
+group $J[n](\overline{K})$. Its monodromy computes the
 Kummer map $\delta_n\colon J(K)/nJ(K)\hookrightarrow H^1(K,J[n])$ (see
-Stix~\cite[Section~6.2]{Stix2013Book} or
-Harari--Stix~\cite[Section~1]{HarariStix2012}), and a point section class $[s_Q]$ for $Q\in J(K)$ determines $\delta_n(Q)$ by
+Harari--Stix~\cite[Section~1]{HarariStix2012} for the general torsor correspondence).
+A point section class $[s_Q]$ for $Q\in J(K)$ determines $\delta_n(Q)$ by
 pulling back $[n]$ along $s_Q$ (changing $s_Q$ by $\pi_1(J_{\overline{K}})$-conjugacy
 alters the pulled-back $1$-cocycle by a $J[n](\overline{K})$-coboundary and
 hence preserves its class in $H^1(K,J[n])$).
@@ -1136,10 +1193,9 @@ every $n\ge 1$, that is,
  j(a)-j(b)\in \bigcap_{n=1}^{\infty} nJ(K).
 \]
 If $K=\Q$, $J(\Q)$ is a finitely generated abelian group by the Mordell--Weil
-theorem, so $\bigcap_{n\ge 1} nJ(\Q)=\{0\}$. If $K=\Q_p$, Mattuck's theorem
+theorem, so $\bigcap_{n\ge 1} nJ(\Q)=\{0\}$. If $K=\Q_p$, Mattuck's theorem~\cite[p.~92]{Mattuck1955}
 gives an open finite-index subgroup $U\subseteq J(\Q_p)$ isomorphic as a
-topological group to $\Z_p^{g_X}$ (see Koenigsmann~\cite[Section~2]{Koenigsmann2005}
-or Stix~\cite[Corollary~74]{Stix2013Book}). Writing $m=[J(\Q_p):U]$, every
+topological group to $\Z_p^{g_X}$. Writing $m=[J(\Q_p):U]$, every
 element of $J(\Q_p)$ multiplied by $m$ lands in $U$, so for every $k\ge 1$ we
 have $m p^k J(\Q_p)\subseteq p^k U$, and hence
 \[
@@ -1150,7 +1206,9 @@ have $m p^k J(\Q_p)\subseteq p^k U$, and hence
 because $\bigcap_{k\ge 1} p^k \Z_p^{g_X}=\{0\}$. In both cases $j(a)=j(b)$, and
 injectivity of $j$ yields $a=b$.
 \end{proof}
+% scope-claim-end: quartic-lem-kappa-inj-proof
 
+% scope-claim-begin: quartic-thm-unconditional-c-proof
 \begin{proof}[Proof of Theorem~\ref{thm:unconditional}(c)]
 Every rational point $a\in X(\Q)$ has $\operatorname{res}_v([s_a])=[s_{a_v}]$
 at every place $v\in M_\Q$ (where $a_v$ is the image of $a$ in $X(\Q_v)$), so
@@ -1188,8 +1246,7 @@ $X(\A_\Q)_\bullet^{\fcov}=\delta(X(\Q))$, so there exists $a\in X(\Q)$ such
 that $x(s)=\delta(a)$. Therefore $P_p=a$ for every prime $p$, and at $v=\infty$
 the real point $P_\infty$ lies in the same connected component of $X(\R)$ as
 $a$. By the real section theorem of Mochizuki~\cite[Section~3]{Mochizuki2003}
-(see also Stix~\cite[Section~14]{Stix2013Book} and
-Bresciani--Vistoli~\cite[Introduction, Theorem]{BrescianiVistoli2020}),
+(see also Bresciani--Vistoli~\cite[Introduction, Theorem]{BrescianiVistoli2020}),
 $\kappa_{X_\R}\colon X(\R)\to\Sec(X_\R/\R)$ factors through a bijection
 $\pi_0(X(\R))\xrightarrow{\sim}\Sec(X_\R/\R)$, so $[s_{P_\infty}]=[s_a]$ in
 $\Sec(X_\R/\R)$. Replacing $P_\infty$ by $a$ therefore still represents
@@ -1206,7 +1263,9 @@ agrees with $\operatorname{res}_p([s])=[s_{a_p}]$ at any finite prime $p$,
 Lemma~\ref{lem:kappa-inj} for $K=\Q_p$ forces $b=a$. Hence $[s]=[s_a]$, proving
 surjectivity onto $\Sec_{\mathrm{Sel}}(X/\Q)$.
 \end{proof}
+% scope-claim-end: quartic-thm-unconditional-c-proof
 
+% scope-claim-begin: quartic-rem-stoll-birational
 \begin{remark}\label{rem:stoll-birational}
 Stoll~\cite[Remark~8.9]{Stoll2007} already noted that finite-descent equality
 $X(\A_\Q)_\bullet^{\fcov}=\delta(X(\Q))$ yields the birational section
@@ -1216,10 +1275,11 @@ and Koenigsmann~\cite{Koenigsmann2005}. Theorem~\ref{thm:unconditional}(c)
 instead assumes the Selmer condition on étale sections and invokes Stix's
 unconditional finite-support theorem~\cite{Stix2015}.
 \end{remark}
+% scope-claim-end: quartic-rem-stoll-birational
 
 We now turn to all continuous sections $\Sec(X/\Q)$ without any prior Selmer
-hypothesis. For reference clarity, we state Theorem~1.1 of
-OpenAI~\cite{OpenAI2026PadicSection} verbatim in substance:
+hypothesis. We use the following statement from
+OpenAI~\cite{OpenAI2026PadicSection}.
 
 \medskip\noindent\textbf{Local $p$-adic section theorem}
 (\cite[Theorem~1.1]{OpenAI2026PadicSection}).
@@ -1227,29 +1287,30 @@ OpenAI~\cite{OpenAI2026PadicSection} verbatim in substance:
 proper geometrically connected curve $X/k$ of genus at least~$2$, the
 point-section map $\kappa_X\colon X(k)\to\Sec(X/k)$ is bijective.}
 
+% scope-claim-begin: quartic-thm-sections-conditional-proof
 \begin{proof}[Proof of Theorem~\ref{thm:sections-conditional}]
 Let $X$ be $C_m$ ($m\ge 1$) or $H$, so $X$ has genus at least~$2$, and let
 $[s]\in\Sec(X/\Q)$. For every prime $p$, Theorem~1.1 of
 OpenAI~\cite{OpenAI2026PadicSection} (applied with $k=\Q_p$) gives a unique
 $P_p\in X(\Q_p)$ such that $\operatorname{res}_p([s])=[s_{P_p}]$. For
-$v=\infty$, the real section theorem~\cite{Mochizuki2003,Stix2013Book,BrescianiVistoli2020}
+$v=\infty$, the real section theorem~\cite{Mochizuki2003,BrescianiVistoli2020}
 implies that $\kappa_{X_\R}\colon X(\R)\to\Sec(X_\R/\R)$ is surjective, so
 $\operatorname{res}_\infty([s])=[s_{P_\infty}]$ for some $P_\infty\in X(\R)$.
 Hence every $[s]\in\Sec(X/\Q)$ lies in $\Sec_{\mathrm{Sel}}(X/\Q)$.
 Theorem~\ref{thm:unconditional}(c) and Theorem~\ref{thm:unconditional}(a) then
 yield the stated bijections.
 \end{proof}
+% scope-claim-end: quartic-thm-sections-conditional-proof
 
-\begin{remark}[Scope of preprint verification]\label{rem:preprint-scope}
-In this paper we have audited the deduction in Section~8 of
-OpenAI~\cite[Proposition~8.1 and Theorem~8.2, pp.~19--20]{OpenAI2026PadicSection}
-from local $p$-adic section bijectivity to global point sections when
-$X(\A_\Q)_\bullet^{\fcov}=\delta(X(\Q))$ (which is the step reproduced in the
-proofs of Theorems~\ref{thm:unconditional}(c) and~\ref{thm:sections-conditional}).
-We do not independently verify the proof of local $p$-adic surjectivity
-(Theorem~1.1 of~\cite{OpenAI2026PadicSection}) in Sections~2--7 of that
-preprint.
+% scope-claim-begin: quartic-rem-preprint-scope
+\begin{remark}[Scope of the preprint dependency]\label{rem:preprint-scope}
+Proposition~8.1 of~\cite{OpenAI2026PadicSection} identifies the localization
+image with the finite-cover descent locus. The proof above uses only the
+inclusion into the descent locus through the Selmer-section argument, yielding
+the implication of Theorem~8.2 in our examples. We take the local theorem
+as a hypothesis.
 \end{remark}
+% scope-claim-end: quartic-rem-preprint-scope
 
 \section{\texorpdfstring{$\Q$}{Q}-Simplicity and Positive Rank of the Genus-Two Jacobian}\label{sec:jacobian}
 
@@ -1276,8 +1337,8 @@ $\nu\in\F_p^\times$ (taking $\nu=2$ for $p=5$, $\nu=3$ for $p=7$, and $\nu=2$
 for $p=11$). For any prime $\ell\neq p$, let
 $V_\ell J=\bigl(\varprojlim_k J[\ell^k](\overline{\F}_p)\bigr)\otimes_{\Z_\ell}\Q_\ell$
 be the $4$-dimensional $\ell$-adic Tate module of the reduced Jacobian
-$J_{\F_p}$, and let $\mathrm{Frob}_p$ denote the $p$-power geometric Frobenius
-endomorphism acting on $V_\ell J$.
+$J_{\F_p}$. Write $\mathrm{Frob}_p$ for the $p$-power Frobenius endomorphism
+of $J_{\F_p}$, acting covariantly on $V_\ell J$.
 
 \begin{table}[ht]
 \centering
@@ -1295,13 +1356,16 @@ $11$ & $12$ & $142$ & $T^4+10T^2+121$           & $132$ \\
 \end{tabular}
 \end{table}
 
+% scope-claim-begin: quartic-lem-weil
 \begin{lemma}[Frobenius polynomials at $p=5,7,11$]\label{lem:weil}
 For $p\in\{5,7,11\}$, the point counts $N_1=\#H(\F_p)$, $N_2=\#H(\F_{p^2})$,
 the characteristic polynomial $P_p(T)=\det(T-\mathrm{Frob}_p\mid V_\ell J)$
 ($\ell\neq p$), and the group order $\#J(\F_p)=P_p(1)$ are given by
 Table~\ref{tab:weil}.
 \end{lemma}
+% scope-claim-end: quartic-lem-weil
 
+% formal-claim-begin: quartic-lem-weil-proof
 \begin{proof}
 Direct exhaustive enumeration over $\F_p$ and $\F_p[s]/(s^2-\nu)$ (verified
 independently both in Python and in Lean~4; see Section~\ref{sec:lean}) yields
@@ -1327,9 +1391,10 @@ polynomial
  P_p(T)=\prod_{j=1}^4 (T-\alpha_j) = T^4 - aT^3 + bT^2 - paT + p^2,
 \]
 where $a=\sum_{j=1}^4\alpha_j$ and $b=\sum_{1\le i<j\le 4}\alpha_i\alpha_j$
-are integers. By the Grothendieck--Lefschetz trace formula on $H_{\F_p}$ (since
-$H^1_{\text{\'et}}(H_{\overline{\F}_p},\Q_\ell)$ is dual to $V_\ell J$ after
-a Tate twist, so the Frobenius eigenvalues on $H^1$ are $\alpha_1,\ldots,\alpha_4$),
+are integers. Pullback by the $p$-power Frobenius of $H_{\F_p}$ on
+$H^1_{\text{\'et}}(H_{\overline{\F}_p},\Q_\ell)$ is the dual linear map to the
+endomorphism on $V_\ell J$ and has the same eigenvalues. The
+Grothendieck--Lefschetz trace formula therefore gives
 \[
  N_1 = p+1 - \sum_{j=1}^4\alpha_j = p+1 - a,\qquad
  N_2 = p^2+1 - \sum_{j=1}^4\alpha_j^2.
@@ -1349,9 +1414,11 @@ isogeny $1-\mathrm{Frob}_p\colon J\to J$, whose degree equals
 $\det(1-\mathrm{Frob}_p\mid V_\ell J)=P_p(1)$, yielding the final column of
 Table~\ref{tab:weil}.
 \end{proof}
+% formal-claim-end: quartic-lem-weil-proof
 
 \subsection{Proof of Theorem~\ref{thm:jacobian}}\label{sec:jacobian-proof}
 
+% formal-claim-begin: quartic-thm-jacobian-proof
 \begin{proof}[Proof of Theorem~\ref{thm:jacobian}]
 (a) Reducing the coefficients of $P_7(T)=T^4+4T^3+10T^2+28T+49$ modulo $3$
 yields
@@ -1476,15 +1543,16 @@ finite. In that case, $\Psi(\Delta)\in A(\Q)$ would have infinite order
 because $\Delta\in J(\Q)$ has infinite order by part~(b), contradicting the
 finiteness of $A(\Q)$. Therefore $\Psi=0$, so $f_0=0$ and $f$ is constant.
 \end{proof}
+% formal-claim-end: quartic-thm-jacobian-proof
 
 \section{Related Work, Prior Curve Records, and Formal Verification}\label{sec:history}
 
 \subsection{Antecedents and database attribution}\label{sec:literature}
 
 \paragraph{Double covers bypassing rank-zero quotients.}
-The strategy of filtering twists of an unramified double cover of a
-hyperelliptic curve against an elliptic curve of rank~$0$ originates with
-Flynn~\cite[Section~6]{Flynn2000}, who treats the genus-$2$ curve
+Flynn~\cite[Section~6]{Flynn2000} gives a worked example of filtering twists
+of an unramified double cover of a hyperelliptic curve against an elliptic
+curve of rank~$0$. He treats the genus-$2$ curve
 $y^2=(x^2+1)(x^4+1)$, determines the everywhere locally soluble twists
 $d\in\{1,2\}$, and computes its eight rational points via two rank-$0$ elliptic
 curves. Poonen~\cite[Section~8.3, eq.~(8.3.1)]{Poonen2017} explicitly highlights
@@ -1514,7 +1582,7 @@ the unpacked archive \texttt{AllCurves.m} at line~128058 as
 $x^6-2x^5+2x^4+x^2-2x+2$, with \texttt{Solvable.m} at line~43516 recording
 \texttt{Inf} for existence of a rational point at infinity). Because that
 experiment targeted existence of rational points, exhibiting a rational point
-at infinity settled the curve's entry; Stoll's subsequent survey~\cite[Section~7.1]{Stoll2011Survey}
+at infinity settled the curve's entry; Stoll's subsequent survey~\cite[Section~6, p.~274]{Stoll2011Survey}
 distinguishes curves with rigorous point enumeration from bounded-search
 entries, and our literature inspection did not locate a published per-curve
 record tying this entry to a full rational-point, finite-descent, and
@@ -1532,10 +1600,12 @@ whence
  u=\frac{a^2+1}{2a}.
 \]
 Setting $w=4a^2 v$ turns $v^2=x^4+1$ into
+% formal-claim-begin: quartic-eq-sutherland-sextic
 \begin{equation}\label{eq:sutherland-sextic}
  w^2 = G(a) = (a^2-2a-1)^4+16a^4
      = 1+8a+20a^2+8a^3-10a^4-8a^5+20a^6-8a^7+a^8.
 \end{equation}
+% formal-claim-end: quartic-eq-sutherland-sextic
 In the unpacked file \texttt{hyp\_prym\_output.txt.gz} of~\cite{vanBommelEtAl2026}
 (commit~\texttt{221e74b7}), line~20843 records the genus-$3$ model $z^2+k(a)z=f(a)$
 with ascending coefficient lists
@@ -1588,9 +1658,10 @@ verification boundaries transparent, we distinguish three tiers:
  \item \emph{Reference-gated endpoints}: theorems in
  \texttt{SectionQuarticReferenceGate.lean} deduced from typed interfaces in
  \texttt{SectionQuarticReferenceStatements.lean} (which itself declares zero
- axioms) via seven isolated reference axioms, cleanly separated into
- published theorems (including Stoll's 2017 errata) and the single unrefereed
- local $p$-adic preprint~\cite{OpenAI2026PadicSection}.
+ axioms) via seven isolated axioms. These supply a geometric and arithmetic
+ interface, consequences of published results (including Stoll's 2017 errata),
+ and the local assertion of the unrefereed
+ preprint~\cite{OpenAI2026PadicSection}.
 \end{enumerate}
 
 In \texttt{SectionQuarticCounts.lean}, the three point-count pairs
@@ -1599,39 +1670,54 @@ Across the four kernel-only modules indexed in Table~\ref{tab:lean-map},
 49~endpoints are verified using only the three standard axioms:
 the elementary coprime-numerator classification of affine rational points on
 $C_m$ (consuming Mathlib's infinite descent theorem \texttt{not\_fermat\_42}),
-the B\'ezout identities and complex separability of $f_m$, the projective
-cover models $D_d\to X$ with free deck involution and rational-point sets
+the B\'ezout identities and complex separability of $f_m$, the coordinate
+models for $D_d\to X$ with fixed-point-free involution and rational-point sets
 $C_m(\Q)$, $H(\Q)$, $D_1(\Q)$, $B(\Q)$, $E(\Q)$, the Prym genus-$3$ identity
 of~\eqref{eq:sutherland-sextic}, the global twist sieve over $\Q^\times$
 (via $d<0$ at $\R$ and $p\mid d$ at primes $p$, together with the $2$-adic
-$d=-1$ obstruction and the $p=3$, $\epsilon=2$ witness), Tunnell's exponent
-count $b(1)=1\neq 0$, the Frobenius polynomials $P_5,P_7,P_{11}$, the mod-$3$
+$d=-1$ obstruction and the $p=3$, $\epsilon=2$ witness), the arithmetic
+derivation of $P_5,P_7,P_{11}$ from point counts, the mod-$3$
 cyclotomic irreducibility of $P_7$, the torsion bound $m\mid 4$, and the
 order-$4$ Laurent obstruction with determinant $11/128$. The standalone
 Python~3 script \texttt{section-\allowbreak quartic-\allowbreak check.py}
 (standard library only) independently cross-checks the point counts, Weil
-polynomials, modular arithmetic, and rational Laurent coefficients.
+polynomials, modular arithmetic, and rational Laurent coefficients. For the
+application of Tunnell's theorem, Lean checks the value at $1$ of an
+indicator model and separate bounds for the low exponents. The actual
+coefficient $b(1)=1$ of the $q$-series is computed in the proof of
+Lemma~\ref{lem:B-to-E}(c).
 
-External theorems that are proved or cited at the mathematical level in
-Sections~\ref{sec:geometry}--\ref{sec:jacobian} (including the
-scheme-theoretic gluing and fundamental exact sequence, Tunnell's
-theorem~\cite{Tunnell1983}, Gross--Zagier--Kolyvagin~\cite{GrossZagier1986,Kolyvagin1990},
-Stoll's finite-descent criteria~\cite{Stoll2007,Stoll2017Errata},
-Harari--Stix~\cite{HarariStix2012} and Stix's finite-support
-theorem~\cite{Stix2015}, and the local $p$-adic section theorem
-of~\cite{OpenAI2026PadicSection}) are not re-proved from scheme foundations in
-Lean; instead, \texttt{SectionQuarticReferenceGate.lean} encodes them as seven
-explicit reference axioms and verifies 12~derived endpoints in three strict
-reference sub-tiers (none of the Theorem~\ref{thm:unconditional} finite-descent or
-Selmer-section endpoints depend on~\cite{OpenAI2026PadicSection}; in the
-preprint-gated sub-tier,
-Proposition~8.1 and Theorem~8.2 of~\cite{OpenAI2026PadicSection} over $\Q$ are
-deduced inside Lean from its Theorem~1.1). In addition, the general
+% formal-claim-begin: quartic-modeled-elliptic-setup
+The axiom supplying \texttt{SmoothCurveEtaleSetup} packages abstract curve
+and point types, descent subsets, and section maps. It assumes the
+correspondence of the abstract point and adelic types with the coordinate
+models, the nonconstant morphism to $E$, and the characterization of Selmer
+sections via local sections at the finite primes. The paper separately proves
+the scheme-theoretic cover construction and uses the real section theorem.
+The remaining six axioms express consequences of Tunnell's theorem, the
+analytic-rank-zero case of Gross--Zagier--Kolyvagin, Stoll's descent results,
+the combined Selmer implication of Harari--Stix and Stix, and the local
+$p$-adic preprint. The elliptic endpoint returns finiteness of the modeled
+$E(\Q)$ and the abstract predicate \texttt{ShaDivZero}. Finiteness of the
+actual $\Sha(E/\Q)$ is established in Lemma~\ref{lem:B-to-E}(c) using
+Gross--Zagier--Kolyvagin.
+% formal-claim-end: quartic-modeled-elliptic-setup
+
+% formal-claim-begin: quartic-modeled-descent-and-sections
+The reference-gated file proves 12~endpoints within these interfaces. The
+finite-descent and Selmer-section endpoints use only the setup and published
+inputs. The three remaining endpoints also use the preprint's Theorem~1.1.
+Given the finite-cover equality, the general endpoint proves that every
+abstract global section is Selmer and that the abstract point-section map is
+bijective, corresponding to the implication of Theorem~8.2 over $\Q$.
+Proposition~8.1 concerns the image of an actual global localization map and
+lies outside the formal model. In addition, the general
 $2$-adic unit condition $d\equiv 1\pmod 8$ and the general odd-prime $p^{2r+1}$
 Hensel criterion of Proposition~\ref{prop:local-twists}(d)--(e) are proved on
 paper in Section~\ref{sec:local} (the Lean twist sieve establishes global
 $d=1$ uniqueness directly from the real and $p\mid d$ obstructions).
 Table~\ref{tab:lean-map} indexes the modules and key declarations.
+% formal-claim-end: quartic-modeled-descent-and-sections
 
 \begin{table}[htbp]
 \centering
@@ -1650,7 +1736,7 @@ Direct affine classification of $C_m(\Q)$ (Thm.~\ref{thm:unconditional}(a)) &
 \texttt{Section\allowbreak Quartic.lean}\newline (kernel-only) &
 \texttt{primitive\_\allowbreak numerator\_\allowbreak zero}, \texttt{affine\_\allowbreak points} \\
 \addlinespace
-Lemma~\ref{lem:separable}, Prop.~\ref{prop:covers}, Lemma~\ref{lem:B-to-E}(a)--(b), Thm.~\ref{thm:unconditional}(a), \eqref{eq:sutherland-sextic} &
+Coordinate identities and point classifications from Lemma~\ref{lem:separable}, Prop.~\ref{prop:covers}, Lemma~\ref{lem:B-to-E}(a)--(b), Thm.~\ref{thm:unconditional}(a), and \eqref{eq:sutherland-sextic} &
 \texttt{Section\allowbreak Quartic\allowbreak Models.lean}\newline (kernel-only) &
 \texttt{bezout\_\allowbreak f\_\allowbreak g}, \texttt{fPoly\_\allowbreak no\_\allowbreak multiple\_\allowbreak complex\_\allowbreak root}, \texttt{piCover\_\allowbreak maps\_\allowbreak Cm}, \texttt{deckInv\_\allowbreak fixed\_\allowbreak point\_\allowbreak free\_\allowbreak Cm}, \texttt{Cm\_\allowbreak rational\_\allowbreak points}, \texttt{H\_\allowbreak rational\_\allowbreak points}, \texttt{B\_\allowbreak rational\_\allowbreak points}, \texttt{E\_\allowbreak rational\_\allowbreak points}, \texttt{prym\_\allowbreak to\_\allowbreak D1\_\allowbreak H} \\
 \addlinespace
@@ -1658,7 +1744,7 @@ Prop.~\ref{prop:local-twists}(a)--(c), (f) global twist sieve &
 \texttt{Section\allowbreak Quartic\allowbreak TwistSieve.lean}\newline (kernel-only) &
 \texttt{Dd\_\allowbreak Cm\_\allowbreak real\_\allowbreak pos}, \texttt{Dd\_\allowbreak H\_\allowbreak real\_\allowbreak pos}, \texttt{Dd\_\allowbreak Cm\_\allowbreak padic\_\allowbreak empty\_\allowbreak of\_\allowbreak prime\_\allowbreak dvd\_\allowbreak sqfree}, \texttt{Cm\_\allowbreak twist\_\allowbreak everywhere\_\allowbreak locally\_\allowbreak solvable\_\allowbreak iff\_\allowbreak isSquare}, \texttt{CoverAdelicCm\_\allowbreak empty\_\allowbreak of\_\allowbreak not\_\allowbreak isSquare}, \texttt{CoverAdelicH\_\allowbreak empty\_\allowbreak of\_\allowbreak not\_\allowbreak isSquare} \\
 \addlinespace
-Lemma~\ref{lem:B-to-E}(c) $b(1)=1$, Lemma~\ref{lem:weil} $P_p(T)$, Thm.~\ref{thm:jacobian} arithmetic &
+Lemma~\ref{lem:B-to-E}(c) indicator value at $1$, Lemma~\ref{lem:weil} $P_p(T)$ from counts, Thm.~\ref{thm:jacobian} arithmetic &
 \texttt{Section\allowbreak Quartic\allowbreak Jacobian.lean}\newline (kernel-only) &
 \texttt{tunnell\_\allowbreak b1\_\allowbreak ne\_\allowbreak zero}, \texttt{weilPoly\_\allowbreak 5\_\allowbreak from\_\allowbreak counts}, \texttt{weilPoly\_\allowbreak 7\_\allowbreak from\_\allowbreak counts}, \texttt{weilPoly\_\allowbreak 11\_\allowbreak from\_\allowbreak counts}, \texttt{P7\_\allowbreak irreducible\_\allowbreak rat}, \texttt{torsion\_\allowbreak order\_\allowbreak dvd\_\allowbreak four}, \texttt{laurent\_\allowbreak det\_\allowbreak eq}, \texttt{no\_\allowbreak order\_\allowbreak four\_\allowbreak laurent\_\allowbreak obstruction} \\
 \addlinespace
@@ -1673,6 +1759,7 @@ Thm.~\ref{thm:unconditional}(b)--(c) (published + errata gates); Thm.~\ref{thm:s
 \end{tabular}
 \end{table}
 
+\FloatBarrier
 \section*{AI assistance}
 
 During the preparation of this work, the author used an author-developed local
@@ -1684,9 +1771,8 @@ formalization, self-contained exposition, review checks, and manuscript editing
 used Google Antigravity. The proof-development framework is described in
 \emph{Proof Engine Infrastructure}~\cite{LiProofEngine2026}, and the
 project-level research method is described in \emph{Proof Engine
-2.0}~\cite{LiProofEngineTwo2026}. The author reviewed and edited the resulting
-material and assumes full responsibility for the definitions, statements,
-proofs, citations, code, and exposition.
+2.0}~\cite{LiProofEngineTwo2026}. The author assumes full responsibility for
+the definitions, statements, proofs, citations, code, and exposition.
 
 \bibliographystyle{amsplain}
 \bibliography{references}

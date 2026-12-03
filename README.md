@@ -1,3 +1,14 @@
+<!-- AUTOGEN:research-state START -->
+## Current research status / 当前研究状态
+
+Generated from the strategy registry. This block is authoritative for current
+state; dated project notes and receipts below retain their historical scope.
+
+- `section-descent-quartic-covers`: current research stage **working-paper**; formalization progress **partial**; public edition **not-public**; SSRN **not-recorded** (—).
+
+See `RESEARCH_STATUS.json` for identifiers and next actions. Do not edit this block.
+<!-- AUTOGEN:research-state END -->
+
 # Finite Descent and Global Sections on Hyperelliptic Curves with Quartic Double Covers
 
 Preprint and Lean 4 formalization by Alex Chengyu Li studying finite descent obstructions, Selmer sections, and continuous global Galois sections on an infinite hyperelliptic family $C_m$ ($m \ge 1$) of genus $m + 3$ and a $\mathbb{Q}$-simple, positive-rank genus-$2$ companion $H$:
@@ -32,12 +43,14 @@ The Lean 4 formalization targets **Lean `v4.34.1`** and **Mathlib `d13f23b723b8a
 | Paper Result | Verification Tier | Lean Module(s) & Key Endpoints |
 | :--- | :--- | :--- |
 | Point counts mod 5, 7, 11 | **Zero-Axiom Kernel** (`[]`) | `SectionQuarticCounts`: `counts5`, `counts7`, `counts11` |
-| Rational points on $C_m, H, D_1, B, E$, smooth models, deck involution, Prym $g=3$ identity | **Kernel-Only** (`[propext, Classical.choice, Quot.sound]`) | `SectionQuartic` (`affine_points`), `SectionQuarticModels` (`Cm_rational_points`, `H_rational_points`, `D1_Cm_rational_points`, `D1_H_rational_points`, `B_rational_points`, `E_rational_points`, `prym_to_D1_H`) |
+| Coordinate models and rational points on $C_m, H, D_1, B, E$, fixed-point-free involution, Prym $g=3$ identity | **Kernel-Only** (`[propext, Classical.choice, Quot.sound]`) | `SectionQuartic` (`affine_points`), `SectionQuarticModels` (`Cm_rational_points`, `H_rational_points`, `D1_Cm_rational_points`, `D1_H_rational_points`, `B_rational_points`, `E_rational_points`, `prym_to_D1_H`) |
 | `Proposition 3.1`: everywhere locally solvable twists $D_q$ reduce to $\mathrm{IsSquare}(q)$ and empty non-square adelic spaces | **Kernel-Only** (`[propext, Classical.choice, Quot.sound]`) | `SectionQuarticTwistSieve` (`Cm_twist_everywhere_locally_solvable_iff_isSquare`, `H_twist_everywhere_locally_solvable_iff_isSquare`, `CoverAdelicCm_empty_of_not_isSquare`, `CoverAdelicH_empty_of_not_isSquare`) |
-| `Theorem 1.2` arithmetic ingredients & $b(1)=1\neq 0$ | **Kernel-Only** (`[propext, Classical.choice, Quot.sound]`) | `SectionQuarticJacobian` (`tunnell_b1_ne_zero`, `P7_irreducible_rat`, `P7_no_int_quadratic_factorization`, `torsion_order_dvd_four`, `laurent_sqrt_congruence`, `laurent_det_eq`, `no_order_four_laurent_obstruction`) |
+| `Theorem 1.2` arithmetic ingredients and Tunnell coefficient indicator model at $1$ | **Kernel-Only** (`[propext, Classical.choice, Quot.sound]`) | `SectionQuarticJacobian` (`tunnell_b1_ne_zero`, `P7_irreducible_rat`, `P7_no_int_quadratic_factorization`, `torsion_order_dvd_four`, `laurent_sqrt_congruence`, `laurent_det_eq`, `no_order_four_laurent_obstruction`) |
 | `Theorem 1.1(b)`: Finite / solvable descent equalities $X(\mathbb{A}_{\mathbb{Q}})_\bullet^{\mathrm{f\text{-}cov}} = X(\mathbb{A}_{\mathbb{Q}})_\bullet^{\mathrm{f\text{-}sol}} = \delta(X(\mathbb{Q}))$ | **Reference-Gated (Published + 2017 Errata ONLY)** | `SectionQuarticReferenceGate` (`E2_analytic_rank_zero_sha_finite_refGated`, `D1_Cm_descent_eq_rational_refGated`, `D1_H_descent_eq_rational_refGated`, `Cm_finite_descent_fsol_refGated`, `Cm_finite_descent_fcov_refGated`, `H_finite_descent_fsol_refGated`, `H_finite_descent_fcov_refGated`) |
 | `Theorem 1.1(c)`: $\operatorname{Sec}_{\mathrm{Sel}}(X/\mathbb{Q}) \simeq X(\mathbb{Q})$ | **Reference-Gated (Published + 2017 Errata ONLY)** | `SectionQuarticReferenceGate` (`Cm_selmer_sections_bijective_refGated`, `H_selmer_sections_bijective_refGated`) |
-| `Theorem 1.3`: All continuous sections $\operatorname{Sec}(X/\mathbb{Q}) \simeq X(\mathbb{Q})$ (deriving Prop. 8.1 & Thm. 8.2 over $\mathbb{Q}$ from the preprint Theorem 1.1 inside Lean) | **Reference-Gated (+ Unrefereed Preprint Gate)** | `SectionQuarticReferenceGate` (`atlas45_global_criterion_over_Q_refGated`, `Cm_all_sections_bijective_refGated`, `H_all_sections_bijective_refGated`) |
+| `Theorem 1.3`: Modeled continuous-section bijection, corresponding to the implication of the preprint's Thm. 8.2 over $\mathbb{Q}$ | **Reference-Gated (+ Unrefereed Preprint Gate)** | `SectionQuarticReferenceGate` (`atlas45_global_criterion_over_Q_refGated`, `Cm_all_sections_bijective_refGated`, `H_all_sections_bijective_refGated`) |
+
+The reference-gated endpoints use the axiomatically supplied `SmoothCurveEtaleSetup` for the abstract curves, morphisms, descent spaces, and section maps. The paper gives the scheme-theoretic construction, computes the actual $b(1)$, and deduces finiteness of the actual $\Sha(E/\mathbb Q)$. In Lean, the analogous elliptic endpoint returns finiteness of the modeled elliptic points and the predicate `ShaDivZero`. The localization-image equality in the preprint's Prop. 8.1 lies outside the formal interface.
 
 ## Epistemic Boundary & Unrefereed Preprint Quarantine
 
