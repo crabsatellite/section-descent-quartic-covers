@@ -1,0 +1,1694 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=1in,vmargin=0.88in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,array}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Sec}{\operatorname{Sec}}
+\newcommand{\Sha}{\operatorname{Sha}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\divi}{\operatorname{div}}
+\newcommand{\fcov}{\mathrm{f\text{-}cov}}
+\newcommand{\fsol}{\mathrm{f\text{-}sol}}
+\newcommand{\fab}{\mathrm{f\text{-}ab}}
+
+\begin{document}
+
+\title[Finite Descent and Global Sections on Quartic Double Covers]{Finite Descent and Global Sections on Hyperelliptic Curves with Quartic Double Covers}
+\author{Alex Chengyu Li}
+\date{December 2026}
+\subjclass[2020]{Primary 11G30; Secondary 14G05, 14H30}
+
+\begin{abstract}
+Fix the base field $\Q$ and set $g(x)=x^4+1$, $f_m(x)=1+x^{2m}g(x)$ for each
+integer $m\ge 1$, and $h(x)=x^2+2x+2$. Let $C_m$ denote the smooth projective
+hyperelliptic curve over $\Q$ with affine model $y^2=f_m(x)g(x)$ (of genus
+$m+3$), and let $H$ denote the smooth projective genus-$2$ curve over $\Q$ with
+affine model $y^2=h(x)g(x)$. Both models have two $\Q$-rational points at
+infinity, $\infty_+$ and $\infty_-$, distinguished by the coordinate
+$w=y/x^n=\pm 1$ at $t=1/x=0$ in the chart at infinity (where $n=m+4$ for $C_m$
+and $n=3$ for $H$). For a smooth proper geometrically connected curve $X/\Q$,
+write $X(\A_\Q)_\bullet=\prod_p X(\Q_p)\times\pi_0(X(\R))$ for its modified
+adelic space (taking the real connected components $\pi_0(X(\R))$ at the
+Archimedean place), $\delta\colon X(\Q)\to X(\A_\Q)_\bullet$ for the diagonal
+map, $X(\A_\Q)_\bullet^{\fcov}$ (respectively $X(\A_\Q)_\bullet^{\fsol}$) for
+the locus of modified adelic tuples that lift simultaneously at all places to a
+single global Galois twist of every torsor under a finite (respectively finite
+solvable) $\Q$-group scheme, and $\Sec(X/\Q)$ for the set of continuous
+splittings of the arithmetic étale fundamental exact sequence
+$1\to\pi_1(X_{\overline{\Q}})\to\pi_1(X)\to \Gal(\overline{\Q}/\Q)\to 1$ up to
+$\pi_1(X_{\overline{\Q}})$-conjugacy.
+
+We first establish two unconditional results arranged by their exact upstream
+inputs. First, for every $m\ge 1$, classical Fermat descent and a uniform
+local twist sieve determine the rational points
+$C_m(\Q)=\{(0,1),(0,-1),\infty_+,\infty_-\}$ and
+$H(\Q)=\{\infty_+,\infty_-\}$; combining this sieve with Tunnell's theorem,
+Gross--Zagier--Kolyvagin, and Stoll's finite-descent theorems (with his 2017
+errata) proves
+$C_m(\A_\Q)_\bullet^{\fcov}=C_m(\A_\Q)_\bullet^{\fsol}=\delta(C_m(\Q))$ for all
+$m\ge 1$ and $H(\A_\Q)_\bullet^{\fcov}=H(\A_\Q)_\bullet^{\fsol}=\delta(H(\Q))$;
+and adding Harari--Stix, the real section theorem, and Stix's finite-support
+theorem shows that every Selmer section (a global section whose restriction to
+every place of $\Q$ comes from a local point) arises from a unique rational
+point in $X(\Q)$. Second, finite-field point counts and a $t$-adic Laurent
+expansion show unconditionally that the Jacobian variety $\Jac(H)$ is $\Q$-simple
+and has positive Mordell--Weil rank, so $H$ admits no nonconstant $\Q$-morphism
+to any abelian variety over $\Q$ with finite Mordell--Weil group. The descent
+proof filters all twists $D_d\colon du^2=F(x)$, $dv^2=g(x)$ ($F\in\{f_m,h\}$,
+$d\in\Z\setminus\{0\}$ squarefree up to sign) of an unramified double cover
+locally at every place, showing that $d=1$ is the unique everywhere locally
+soluble twist, and maps the untwisted cover $D_1$ onto the genus-$1$ curve
+$v^2=x^4+1$, which is isomorphic over $\Q$ to the elliptic curve
+$E\colon Y^2=X^3-4X$ with $E(\Q)=E[2](\Q)$ and finite Tate--Shafarevich group
+$\Sha(E/\Q)$.
+
+Conditionally on Theorem~1.1 of OpenAI's October~2026 preprint \emph{The
+$p$-adic section conjecture} (which states that every $p$-adic local section on
+a smooth proper curve of genus at least~$2$ comes from a unique local point),
+combined with the real section theorem at the Archimedean place, every global
+section on $C_m$ and $H$ is Selmer, yielding a bijection between $X(\Q)$ and
+all continuous global sections $\Sec(X/\Q)$ for every $C_m$ ($m\ge 1$) and for
+$H$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+In his 1983 letter to Faltings~\cite{Grothendieck1997Letter}, Grothendieck
+proposed the global section conjecture: for a smooth proper geometrically
+connected curve $X$ of genus at least~$2$ over a number field $K$, every
+continuous splitting of the arithmetic étale fundamental exact sequence should
+arise from a unique $K$-rational point, up to conjugation by the geometric
+fundamental group. A systematic strategy on special curves, developed by
+Stoll~\cite{Stoll2007,Stoll2017Errata}, combines Harari--Stix's descent
+characterization of Galois sections~\cite{HarariStix2012} with Stix's
+finite-support theorem~\cite{Stix2015} and finite descent obstructions. Recall
+that for an abelian variety $A/K$, its Tate--Shafarevich group
+\[
+ \Sha(A/K)=\ker\!\left(H^1(K,A)\longrightarrow\prod_{v} H^1(K_v,A)\right)
+\]
+classifies isomorphism classes of locally trivial $A$-torsors over $K$, and
+$\Sha(A/K)_{\mathrm{div}}$ denotes its maximal divisible subgroup (the elements
+divisible by every positive integer $n$ inside $\Sha(A/K)$). When $X$ admits a nonconstant $K$-morphism to an abelian variety $A/K$ with
+$A(K)$ finite and $\Sha(A/K)_{\mathrm{div}}=0$, Stoll's abelian descent
+criterion reduces the abelian finite-descent locus of $X$ (defined in
+Section~\ref{sec:defs}) to $X(K)$.
+
+Many hyperelliptic curves $X/\Q$ admit no nonconstant $\Q$-morphism to an
+abelian variety with finite Mordell--Weil group, yet admit an unramified double
+cover whose global twists can be tested against a rank-zero elliptic curve.
+This mechanism was introduced for rational points by
+Flynn~\cite[Section~6]{Flynn2000} on the genus-$2$ curve $y^2=(x^2+1)(x^4+1)$
+(where two twists $d\in\{1,2\}$ survive locally and the Jacobian is isogenous
+over $\Q$ to a product of two rank-$1$ elliptic curves; see
+Poonen~\cite[Section~8.3, eq.~(8.3.1)]{Poonen2017}
+and~\cite[Section~7.4 and Remark~7.4.1]{PoonenCurvesNotes}), and developed
+systematically in the framework of covering collections and finite descent
+obstructions by Stoll~\cite{Stoll2007,Stoll2015Covering}. Given that those
+methods already exist for individual curves, the arithmetic contribution of
+the present note is twofold:
+\begin{enumerate}
+ \item For the entire infinite family $C_m$ ($m\ge 1$) of genus $m+3$, a uniform
+ local sieve across $\R$ and all primes $p$ eliminates every nontrivial twist
+ $d\neq 1$ simultaneously for all $m\ge 1$, pinning down the four-point
+ finite-descent locus $C_m(\A_\Q)_\bullet^{\fcov}=C_m(\A_\Q)_\bullet^{\fsol}
+ =\delta(C_m(\Q))$ via a single cover $D_1$.
+ \item For the genus-$2$ model $H$, the same double-cover descent fixes the
+ two-point finite-descent locus $\delta(H(\Q))$ even though $\Jac(H)$ is
+ $\Q$-simple and has positive Mordell--Weil rank, demonstrating that searching
+ directly for a rank-zero abelian quotient of $H$ cannot substitute for
+ passing to an unramified cover.
+\end{enumerate}
+Throughout, we state the unconditional rational-point, finite-descent,
+Selmer-section, and Jacobian-rank theorems separately by the exact published
+inputs they use, and isolate the classification of all continuous global
+sections as conditional on Theorem~1.1 of OpenAI's October~2026
+preprint~\cite{OpenAI2026PadicSection}.
+
+\subsection{Definitions and notation}\label{sec:defs}
+
+Throughout this paper we work over the rational numbers $\Q$, with fixed
+algebraic closure $\overline{\Q}$ and absolute Galois group
+$G_\Q=\Gal(\overline{\Q}/\Q)$. Write $M_\Q=\{\infty\}\cup\{\text{primes }p\}$
+for the set of places of $\Q$, with completions $\Q_\infty=\R$ and $\Q_p$. For
+a prime $p$, $v_p\colon \Q_p^\times\to\Z$ denotes the normalized $p$-adic
+valuation with $v_p(p)=1$, extended by $v_p(0)=+\infty$.
+
+\paragraph{Hyperelliptic curves and points at infinity.}
+Let $P(x)\in\Q[x]$ be a monic separable polynomial of even degree $2n\ge 2$.
+Set $\widetilde{P}(t)=t^{2n}P(1/t)\in\Q[t]$, which satisfies
+$\widetilde{P}(0)=1$. The smooth projective hyperelliptic curve $X/\Q$
+associated with $y^2=P(x)$ is obtained by gluing the smooth affine plane curve
+\[
+ U_0=\Spec\Q[x,y]/(y^2-P(x))
+\]
+to the smooth affine plane curve
+\[
+ U_\infty=\Spec\Q[t,w]/(w^2-\widetilde{P}(t))
+\]
+along $x\neq 0$ and $t\neq 0$ via $t=1/x$ and $w=y/x^n$. Since
+$\widetilde{P}(0)=1$, the fiber over $t=0$ consists of two $\Q$-rational points
+in $U_\infty$:
+\[
+ \infty_+=(0,1)_{U_\infty}\qquad\text{and}\qquad
+ \infty_-=(0,-1)_{U_\infty},
+\]
+corresponding to $y/x^n\to +1$ and $y/x^n\to -1$ as $x\to\infty$.
+
+Fix the quartic polynomial
+\[
+ g(x)=x^4+1,
+\]
+the infinite family of polynomials
+\[
+ f_m(x)=1+x^{2m}g(x)=1+x^{2m}(x^4+1)\qquad(m\ge 1),
+\]
+and the quadratic polynomial
+\[
+ h(x)=x^2+2x+2.
+\]
+We prove in Section~\ref{sec:geometry} that $f_m g$ (of degree $2m+8$) and $hg$
+(of degree $6$) are monic separable polynomials. Denote by $C_m/\Q$ the smooth
+projective curve attached to $y^2=f_m(x)g(x)$ (with $n=m+4$, shown in
+Section~\ref{sec:geometry} to have genus $m+3$), and by $H/\Q$ the smooth
+projective curve attached to $y^2=h(x)g(x)$ (with $n=3$, of genus $2$; up to
+$x\mapsto -x$, this sextic is listed in Bruin and Stoll~\cite{BruinStoll2008},
+\texttt{AllCurves.m} line~128058 and \texttt{Solvable.m} line~43516, as
+discussed in Section~\ref{sec:literature}).
+
+\paragraph{Modified adeles and finite descent loci.}
+Following Stoll~\cite[Section~5]{Stoll2007} together with his
+errata~\cite[Section~1]{Stoll2017Errata}, for any proper $\Q$-scheme $V$
+(in particular, any smooth projective curve or finite étale cover over it)
+properness makes the restricted adelic product coincide with the full Cartesian
+product over all finite primes; define the \emph{modified adelic set}
+\[
+ V(\A_\Q)_\bullet
+ =\prod_{p\text{ prime}} V(\Q_p)\;\times\;\pi_0(V(\R)),
+\]
+where $\pi_0(V(\R))$ is the set of connected components of the real
+topological space $V(\R)$ (for a finite étale $\Q$-scheme, $V(\R)$ is discrete
+and $\pi_0(V(\R))=V(\R)$). Complex places do not appear over $\Q$. Let
+$\delta\colon V(\Q)\to V(\A_\Q)_\bullet$ be the diagonal map sending a point
+$a\in V(\Q)$ to $(a)_p$ at finite primes and to the connected component of $a$
+in $V(\R)$ at the real place. When $V$ is a smooth projective curve, $\delta$ is
+injective because any finite prime $p$ embeds $V(\Q)$ into $V(\Q_p)$.
+
+Let $X/\Q$ be a smooth proper geometrically connected curve. Over $\Q$ (a field
+of characteristic~$0$), every finite $\Q$-group scheme $G$ is étale by
+Cartier's theorem, so $G$ is completely determined by the finite group
+$G(\overline{\Q})$ equipped with its continuous $G_\Q$-action. An
+\emph{$X$-torsor under $G$} is a finite étale morphism $\rho\colon Y\to X$
+together with a right action $Y\times_\Q G\to Y$ over $X$ that is simply
+transitive on geometric fibers. The pointed Galois cohomology set $H^1(\Q,G)$
+consists of continuous $1$-cocycles $c\colon G_\Q\to G(\overline{\Q})$ (that
+is, $c(\sigma\tau)=c(\sigma)\,\sigma(c(\tau))$) modulo coboundaries
+$c(\sigma)\sim g^{-1}c(\sigma)\sigma(g)$. Given $\xi=[c]\in H^1(\Q,G)$, modifying the $G_\Q$-action on $Y_{\overline{\Q}}$
+via $\sigma_{\mathrm{tw}}(y)=\sigma(y)\cdot c(\sigma)^{-1}$ produces a twisted
+$X$-torsor $\rho^\xi\colon Y^\xi\to X$ under an inner form $G^\xi$ of $G$;
+since $\rho^\xi$ is finite and $X$ is proper, $Y^\xi$ is proper over $\Q$. In
+particular, for any point $a\in X(\Q)$, the fiber $Y_a$ is a right $G$-torsor
+over $\Q$ representing a class $\xi=[Y_a]\in H^1(\Q,G)$ whose twisted fiber
+$Y_a^\xi$ is the trivial $G^\xi$-torsor and therefore possesses a $\Q$-rational
+point over $a$.
+
+A modified adelic point $P=(P_v)_{v\in M_\Q}\in X(\A_\Q)_\bullet$
+\emph{survives} the torsor $Y\to X$ if there exists a single global twist
+$\xi\in H^1(\Q,G)$ such that $P$ lies in the image of
+$\rho^\xi\colon Y^\xi(\A_\Q)_\bullet\to X(\A_\Q)_\bullet$. Write:
+\begin{itemize}
+ \item $X(\A_\Q)_\bullet^{\fcov}$ for the set of $P\in X(\A_\Q)_\bullet$
+ surviving every $X$-torsor under every finite $\Q$-group scheme $G$;
+ \item $X(\A_\Q)_\bullet^{\fsol}$ for the set of $P\in X(\A_\Q)_\bullet$
+ surviving every $X$-torsor under every finite solvable $\Q$-group scheme $G$;
+ \item $X(\A_\Q)_\bullet^{\fab}$ for the set of $P\in X(\A_\Q)_\bullet$
+ surviving every $X$-torsor under every finite abelian $\Q$-group scheme $G$.
+\end{itemize}
+Because every $a\in X(\Q)$ lifts to a $\Q$-point on the twist $Y^{[Y_a]}$, the
+definitions yield the chain of inclusions
+\begin{equation}\label{eq:descent-chain}
+ \delta(X(\Q))\subseteq X(\A_\Q)_\bullet^{\fcov}
+ \subseteq X(\A_\Q)_\bullet^{\fsol}
+ \subseteq X(\A_\Q)_\bullet^{\fab}
+ \subseteq X(\A_\Q)_\bullet.
+\end{equation}
+
+\paragraph{Galois sections and Selmer sections.}
+Choose a geometric base point $\bar{x}\colon\Spec\overline{\Q}\to X$. The
+arithmetic étale fundamental group $\pi_1(X,\bar{x})$~\cite[Expos\'e~V and
+Expos\'e~IX]{GrothendieckSGA1} (the profinite automorphism group of the fiber
+functor on finite étale covers of $X$ at $\bar{x}$) fits into the short exact
+sequence of profinite groups
+\begin{equation}\label{eq:fun-seq}
+ 1\longrightarrow \pi_1(X_{\overline{\Q}},\bar{x})
+ \longrightarrow \pi_1(X,\bar{x})
+ \longrightarrow G_\Q
+ \longrightarrow 1.
+\end{equation}
+For any field $K/\Q$ with algebraic closure $\overline{K}$ and any smooth
+proper geometrically connected curve $Z/K$ with geometric base point $\bar{z}$,
+write $\Sec(Z/K)$ for the set of continuous group homomorphisms $s\colon
+G_K\to\pi_1(Z,\bar{z})$ satisfying $(\pi_1(Z,\bar{z})\to G_K)\circ
+s=\mathrm{id}_{G_K}$, modulo conjugation by $\pi_1(Z_{\overline{K}},\bar{z})$.
+Up to canonical bijection, $\Sec(Z/K)$ is independent of $\bar{z}$. Each rational point $a\colon\Spec K\to Z$ determines a geometric point
+$\bar{a}\colon\Spec\overline{K}\to Z$ over $a$ and induces by functoriality a
+homomorphism $a_*\colon G_K=\pi_1(\Spec K,\Spec\overline{K})\to\pi_1(Z,\bar{a})$;
+choosing an étale path from $\bar{a}$ to $\bar{z}$ produces a decomposition
+section $s_a\colon G_K\to\pi_1(Z,\bar{z})$ whose
+$\pi_1(Z_{\overline{K}},\bar{z})$-conjugacy class $[s_a]\in\Sec(Z/K)$ is
+independent of the chosen path. This defines the
+point-section map
+\[
+ \kappa_Z\colon Z(K)\longrightarrow\Sec(Z/K),\qquad
+ a\longmapsto [s_a].
+\]
+For $Z=X/\Q$ and each place $v\in M_\Q$, fixing an embedding
+$\overline{\Q}\hookrightarrow\overline{\Q_v}$ identifies
+$G_{\Q_v}=\Gal(\overline{\Q_v}/\Q_v)$ with a decomposition subgroup of $G_\Q$;
+because $X$ is in characteristic~$0$, base change identifies
+$\pi_1(X_{\overline{\Q_v}})\cong\pi_1(X_{\overline{\Q}})$ and hence
+$\pi_1(X_{\Q_v})\cong\pi_1(X)\times_{G_\Q} G_{\Q_v}$, inducing a localization
+map $\operatorname{res}_v\colon \Sec(X/\Q)\to\Sec(X_{\Q_v}/\Q_v)$
+(independent of the embedding up to geometric conjugacy). A global section
+class $[s]\in\Sec(X/\Q)$ is called a \emph{Selmer section} (or \emph{locally
+geometric}) if for every place $v\in M_\Q$ there exists $P_v\in X(\Q_v)$ such
+that $\operatorname{res}_v([s])=\kappa_{X_{\Q_v}}(P_v)=[s_{P_v}]$. Denote the
+subset of Selmer section classes by $\Sec_{\mathrm{Sel}}(X/\Q)\subseteq
+\Sec(X/\Q)$.
+
+\subsection{Main results}\label{sec:results}
+
+Table~\ref{tab:summary} summarizes the genus, rational points, and finite
+descent loci of $C_m$ and $H$.
+
+\begin{table}[ht]
+\centering
+\caption{Genus, rational points, and finite descent loci for $C_m$ ($m\ge 1$) and $H$.}
+\label{tab:summary}
+\small
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedleft\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.28\textwidth} >{\raggedright\arraybackslash}p{0.37\textwidth} @{}}
+\toprule
+Curve $X/\Q$ & Genus & $X(\Q)$ & $X(\A_\Q)_\bullet^{\fcov}=X(\A_\Q)_\bullet^{\fsol}$ \\
+\midrule
+$C_m$, each $m\ge 1$ & $m+3$ & $\{(0,1),(0,-1),\infty_+,\infty_-\}$ & $\delta(C_m(\Q))$ \\
+\addlinespace
+$H$ & $2$ & $\{\infty_+,\infty_-\}$ & $\delta(H(\Q))$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Unconditional rational points, finite descent, and Selmer sections]\label{thm:unconditional}
+Let $X$ be either $C_m$ (for any integer $m\ge 1$) or $H$.
+\begin{enumerate}
+ \item[\textup{(a)}] \emph{Rational points} (via Fermat descent and Proposition~\ref{prop:local-twists}):
+ \[
+  C_m(\Q)=\{(0,1),(0,-1),\infty_+,\infty_-\},\qquad
+  H(\Q)=\{\infty_+,\infty_-\}.
+ \]
+ \item[\textup{(b)}] \emph{Finite descent} (via Tunnell~\cite{Tunnell1983}, Gross--Zagier--Kolyvagin~\cite{GrossZagier1986,Kolyvagin1990}, and Stoll~\cite{Stoll2007,Stoll2017Errata}):
+ \[
+  X(\A_\Q)_\bullet^{\fcov}=X(\A_\Q)_\bullet^{\fsol}=\delta(X(\Q)).
+ \]
+ \item[\textup{(c)}] \emph{Selmer sections} (via part~\textup{(b)}, Harari--Stix~\cite{HarariStix2012}, the real section theorem~\cite{Mochizuki2003,BrescianiVistoli2020}, and Stix~\cite{Stix2015}): the point-section map $\kappa_X$ restricts to a bijection
+ \[
+  \kappa_X\colon X(\Q)\xrightarrow{\;\sim\;}\Sec_{\mathrm{Sel}}(X/\Q).
+ \]
+\end{enumerate}
+\end{theorem}
+
+For a smooth projective curve $X/\Q$ of genus $g_X$, its \emph{Jacobian variety}
+$J=\Jac(X)$ is the $g_X$-dimensional abelian variety over $\Q$ parametrizing
+degree-$0$ divisor classes on $X$. By the Mordell--Weil theorem, the group
+$J(\Q)$ is finitely generated, so its rank $\operatorname{rank} J(\Q)$ is a
+well-defined nonnegative integer. The next theorem shows that for the
+genus-$2$ curve $H$, Theorem~\ref{thm:unconditional} cannot be obtained by
+mapping $H$ directly to any abelian variety over $\Q$ with finite
+Mordell--Weil group.
+
+\begin{theorem}[$\Q$-simplicity and positive rank of $\Jac(H)$]\label{thm:jacobian}
+Let $J=\Jac(H)$ be the Jacobian variety of $H$ over $\Q$.
+\begin{enumerate}
+ \item[\textup{(a)}] $J$ is $\Q$-simple (it admits no proper nontrivial abelian subvariety defined over $\Q$).
+ \item[\textup{(b)}] The divisor class $\Delta=[\infty_+-\infty_-]\in J(\Q)$ has infinite order; in particular, $\operatorname{rank} J(\Q)\ge 1$.
+ \item[\textup{(c)}] Every $\Q$-morphism $H\to A$ to an abelian variety $A/\Q$ with $A(\Q)$ finite is constant.
+\end{enumerate}
+\end{theorem}
+
+To pass from Selmer sections $\Sec_{\mathrm{Sel}}(X/\Q)$ in
+Theorem~\ref{thm:unconditional}(c) to all continuous splittings $\Sec(X/\Q)$,
+one needs to know that every local $p$-adic section comes from a local point
+(the corresponding statement at the real place $v=\infty$ already holds
+unconditionally by the real section theorem~\cite{Mochizuki2003,Stix2013Book,BrescianiVistoli2020}).
+That local $p$-adic surjectivity statement is proved in OpenAI's October~2026
+preprint~\cite[Theorem~1.1]{OpenAI2026PadicSection}. Combining
+Theorem~\ref{thm:unconditional} with that preprint yields the conditional
+classification of all global sections.
+
+\begin{theorem}[Conditional classification of all global sections]\label{thm:sections-conditional}
+Assume Theorem~1.1 of OpenAI~\cite{OpenAI2026PadicSection} holds for $C_m$
+and $H$ at every prime $p$. Then $\Sec(X/\Q)=\Sec_{\mathrm{Sel}}(X/\Q)$, and
+the point-section map $\kappa_X\colon X(\Q)\to\Sec(X/\Q)$ is bijective for
+$X=C_m$ ($m\ge 1$) and for $X=H$. Explicitly,
+\[
+ \Sec(C_m/\Q)=\{[s_{(0,1)}],[s_{(0,-1)}],[s_{\infty_+}],[s_{\infty_-}]\}
+ \quad(m\ge 1),\qquad
+ \Sec(H/\Q)=\{[s_{\infty_+}],[s_{\infty_-}]\}.
+\]
+\end{theorem}
+
+\begin{remark}\label{rem:separation}
+The three section and descent layers use strictly nested upstream hypotheses:
+Theorem~\ref{thm:unconditional}(a) uses only elementary arithmetic (Fermat's
+infinite descent) and Proposition~\ref{prop:local-twists};
+Theorem~\ref{thm:unconditional}(b) (finite descent) adds Tunnell's
+theorem~\cite{Tunnell1983}, Gross--Zagier--Kolyvagin~\cite{GrossZagier1986,Kolyvagin1990}
+for finiteness of $\Sha(E/\Q)$, and Stoll's finite-descent theorems with his
+2017 errata~\cite{Stoll2007,Stoll2017Errata};
+Theorem~\ref{thm:unconditional}(c) (Selmer sections) adds Harari--Stix~\cite{HarariStix2012},
+the real section theorem~\cite{Mochizuki2003,BrescianiVistoli2020}, and Stix's
+finite-support theorem~\cite{Stix2015}.
+Theorem~\ref{thm:jacobian} is likewise unconditional. Only
+Theorem~\ref{thm:sections-conditional} (all continuous global sections) relies
+on Theorem~1.1 of the October~2026 preprint~\cite{OpenAI2026PadicSection}.
+Both Theorem~\ref{thm:unconditional}(b) and Theorem~\ref{thm:jacobian} leave
+open the exact Mordell--Weil rank of $\Jac(H)$ as well as the pure abelian
+descent locus $X(\A_\Q)_\bullet^{\fab}$ for $C_m$ and $H$.
+\end{remark}
+
+\paragraph{Proof overview.}
+Write $F=f_m$ (for $C_m$) or $F=h$ (for $H$), so that $X$ has affine model
+$y^2=F(x)g(x)$ with $g(x)=x^4+1$. Factoring the right-hand side into $F$ and $g$ produces an unramified double
+cover $\rho_1\colon D_1\to X$ (a torsor under $\mu_2=\{\pm 1\}$) with affine
+equations $u^2=F(x)$, $v^2=g(x)$ and covering map $\rho_1(x,u,v)=(x,uv)$,
+whose twists by classes $[d]\in\Q^\times/\Q^{\times 2}$ are given by
+$D_d\colon du^2=F(x)$, $dv^2=g(x)$ with $\rho_d(x,u,v)=(x,duv)$. Local
+arithmetic at every place $v\in M_\Q$ eliminates all twists except $d=1$
+(Proposition~\ref{prop:local-twists}). On the untwisted cover $D_1$, the
+projection $(x,u,v)\mapsto (x,v)$ gives a nonconstant $\Q$-morphism to the
+smooth projective quartic curve $B\colon v^2=x^4+1$, which is isomorphic over
+$\Q$ to the congruent-number elliptic curve $E\colon Y^2=X^3-4X$. Fermat's
+infinite descent gives $E(\Q)=E[2](\Q)$, Tunnell's weight-$3/2$
+theorem~\cite{Tunnell1983} establishes nonvanishing of the Hasse--Weil
+$L$-function of $E$ at $s=1$, and Gross--Zagier--Kolyvagin~\cite{GrossZagier1986,Kolyvagin1990}
+gives finiteness of $\Sha(E/\Q)$. Stoll's abelian descent criterion~\cite[Proposition~8.5
+and Theorem~8.6]{Stoll2007} then collapses $D_1(\A_\Q)_\bullet^{\fab}$ (and
+hence $D_1(\A_\Q)_\bullet^{\fcov}$ and $D_1(\A_\Q)_\bullet^{\fsol}$) to
+$\delta(D_1(\Q))$, and Stoll's torsor-lifting descent~\cite[Proposition~5.17
+and Errata Lemma~$5.5'$]{Stoll2007,Stoll2017Errata} descends this back to
+$X$. Combined with Harari--Stix~\cite{HarariStix2012} and Stix~\cite{Stix2015},
+this yields Theorem~\ref{thm:unconditional}. For Theorem~\ref{thm:jacobian},
+point counts of $H$ over $\F_p$ and $\F_{p^2}$ for $p=5,7,11$ yield the
+Frobenius characteristic polynomials $P_p(T)$, from which reducing $P_7(T)$
+modulo~$3$ gives the irreducible $5$-th cyclotomic polynomial and proves
+$\Q$-simplicity, while $\gcd(\#J(\F_5),\#J(\F_7),\#J(\F_{11}))=4$ bounds the
+torsion order of $\Delta$, and the Laurent expansion of $y$ at $\infty_+$ rules
+out $4\Delta=0$.
+
+\paragraph{Organization.}
+Section~\ref{sec:geometry} proves separability and coprimality of $F$ and $g$
+and constructs the smooth projective curves $X$ and $D_d$ and the projection
+$D_1\to B$. Section~\ref{sec:local} analyzes $D_d(\Q_v)$ at every place $v$
+and proves that $d=1$ is the unique everywhere locally soluble twist.
+Section~\ref{sec:rational-points} establishes the isomorphism $B\cong E$,
+finiteness of $\Sha(E/\Q)$, and Theorem~\ref{thm:unconditional}(a).
+Section~\ref{sec:descent-sections} executes finite descent on $D_1$ and $X$,
+audits Stoll's 2017 errata, and proves Theorems~\ref{thm:unconditional}(b),
+\ref{thm:unconditional}(c), and~\ref{thm:sections-conditional}.
+Section~\ref{sec:jacobian} proves Theorem~\ref{thm:jacobian}.
+Section~\ref{sec:history} details prior literature, database records, and the
+companion Lean~4 formalization and computational verification.
+
+\section{Smooth Projective Models and Unramified Double Covers}\label{sec:geometry}
+
+Before constructing the curves and covers, we record the resultant facts used
+both for separability here and for bad-reduction lifting in
+Section~\ref{sec:local}. For two nonconstant polynomials $A,B\in\Z[x]$ with
+leading coefficients $a_0,b_0$ and roots $\alpha_1,\ldots,\alpha_r$ and
+$\beta_1,\ldots,\beta_s$ in $\C$ (counted with multiplicity), their resultant
+is
+\[
+ \Res(A,B)=a_0^s b_0^r \prod_{i=1}^r\prod_{j=1}^s (\alpha_i-\beta_j)
+ =a_0^s\prod_{i=1}^r B(\alpha_i)
+ =(-1)^{rs} b_0^r\prod_{j=1}^s A(\beta_j)\in\Z.
+\]
+For a polynomial $A\in\Z[x]$ of degree $r\ge 2$ with leading coefficient $a_0$,
+its discriminant is
+\[
+ \Disc(A)=a_0^{2r-2}\prod_{1\le i<j\le r}(\alpha_i-\alpha_j)^2
+ =(-1)^{r(r-1)/2}a_0^{-1}\Res(A,A')\in\Z,
+\]
+so for monic polynomials ($a_0=1$), $\Disc(A)=(-1)^{r(r-1)/2}\Res(A,A')$ and
+the root-product formula immediately gives $\Disc(AB)=\Disc(A)\Disc(B)\Res(A,B)^2$
+for any two monic polynomials $A,B$ of degrees at least~$2$. Recall also that
+$\Res(A,B)$ is the determinant of the $(r+s)\times(r+s)$ Sylvester matrix
+formed from the coefficients of $A$ and $B$; expanding this determinant modulo
+$A$ and $B$ (or clearing denominators in the Euclidean algorithm) yields an
+integer Bézout identity: there exist polynomials $M_1,M_2\in\Z[x]$ such that
+\begin{equation}\label{eq:bezout}
+ M_1(x)A(x)+M_2(x)B(x)=\Res(A,B)\qquad\text{in }\Z[x].
+\end{equation}
+
+\begin{lemma}[Separability and coprimality]\label{lem:separable}
+Set $g(x)=x^4+1$, $f_m(x)=1+x^{2m}g(x)$ for $m\ge 1$, and $h(x)=x^2+2x+2$.
+\begin{enumerate}
+ \item[\textup{(a)}] For every $m\ge 1$, $g$ and $f_m$ are monic, separable,
+ and pairwise coprime in $\Q[x]$, with $\Res(g,f_m)=\Res(f_m,g)=1$.
+ Consequently $f_m g$ is monic and separable of degree $2m+8$.
+ \item[\textup{(b)}] The polynomials $h$ and $g$ are monic, separable, and
+ pairwise coprime in $\Q[x]$, with $\Disc(h)=-4$, $\Disc(g)=256$,
+ $\Res(h,g)=9$, and
+ \[
+  (x^2-2x+2)h(x)-g(x)=3,\qquad \Disc(hg)=-82944=-2^{10}\cdot 3^4.
+ \]
+ Consequently $hg$ is monic and separable of degree $6$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $g$ is monic of degree $4$ with $g'(x)=4x^3$, the roots of $g$ in
+$\C$ are the four primitive $8$-th roots of unity, which are distinct and
+nonzero. Their product is $g(0)=1$, so $\Res(g,g')=4^4\prod_{g(\zeta)=0}\zeta^3=256$
+and $\Disc(g)=(-1)^{4\cdot 3/2}\Res(g,g')=256\neq 0$. Next,
+\begin{equation}\label{eq:fm-bezout}
+ f_m(x)-x^{2m}g(x)=1.
+\end{equation}
+Thus at each of the four roots $\zeta$ of $g$, we have $f_m(\zeta)=1$, so
+$\Res(g,f_m)=\prod_{g(\zeta)=0} f_m(\zeta)=1$. Because both degrees $4$ and
+$2m+4$ are even, $\Res(f_m,g)=\Res(g,f_m)=1$, and $f_m,g$ have no common root
+in $\C$.
+
+Suppose $\alpha\in\C$ were a multiple root of $f_m$, so
+$f_m(\alpha)=f_m'(\alpha)=0$. Since $f_m(0)=1$, we have $\alpha\neq 0$.
+Differentiating $f_m(x)=1+x^{2m}+x^{2m+4}$ gives
+\[
+ f_m'(x)=2x^{2m-1}\bigl(m+(m+2)x^4\bigr).
+\]
+From $f_m'(\alpha)=0$ and $\alpha\neq 0$, we get $\alpha^4=-m/(m+2)$, so
+$g(\alpha)=1+\alpha^4=2/(m+2)$. Substituting this into
+$0=f_m(\alpha)=1+\alpha^{2m}g(\alpha)$ gives $\alpha^{2m}=-(m+2)/2$.
+Taking complex moduli yields $|\alpha|^4=m/(m+2)<1$, hence $|\alpha|<1$,
+whereas $|\alpha|^{2m}=(m+2)/2>1$ since $m\ge 1$, a contradiction. Therefore
+$f_m$ has only simple roots in $\C$. Since $f_m$ and $g$ are both separable
+and share no root, $f_m g$ is monic and separable of degree $(2m+4)+4=2m+8$.
+
+(b) We have $\Disc(h)=2^2-4\cdot 1\cdot 2=-4$. A direct polynomial
+multiplication gives
+\begin{equation}\label{eq:hg-bezout}
+ (x^2-2x+2)(x^2+2x+2)-(x^4+1)=(x^2+2)^2-4x^2-x^4-1=3.
+\end{equation}
+The roots of $h$ are $-1\pm i$, at which $(-1\pm i)^4=-4$, so $g(-1\pm i)=-3$
+and $\Res(h,g)=(-3)(-3)=9$. Since $h$ and $g$ have even degrees,
+$\Res(g,h)=\Res(h,g)=9$. Therefore $hg$ is separable of degree $2+4=6$, and
+\[
+ \Disc(hg)=\Disc(h)\Disc(g)\Res(h,g)^2=(-4)\cdot 256\cdot 9^2=-82944=-2^{10}\cdot 3^4.\qedhere
+\]
+\end{proof}
+
+From now on, let $F$ denote either $f_m$ (with $m\ge 1$) or $h$, put
+$e=\frac{1}{2}\deg F$ (so $e=m+2$ for $C_m$ and $e=1$ for $H$), and let $X/\Q$
+be the smooth projective curve attached to $y^2=F(x)g(x)$, glued from
+$U_0\colon y^2=F(x)g(x)$ and $U_\infty\colon w^2=\widetilde{F}(t)\widetilde{g}(t)$ with
+$t=1/x$, $w=y/x^{e+2}$, $\widetilde{F}(t)=t^{2e}F(1/t)$, and
+$\widetilde{g}(t)=1+t^4$. By Lemma~\ref{lem:separable}, $F(x)g(x)$ has $2e+4$
+distinct roots in $\overline{\Q}$, so on $U_0$ the partial derivatives
+$2y$ and $-(Fg)'(x)$ never vanish simultaneously, and at $t=0$ on $U_\infty$
+the partial derivative with respect to $w$ is $2w=\pm 2\neq 0$. Moreover,
+because $F(x)g(x)$ has simple roots in $\overline{\Q}$, it is not a square in
+$\overline{\Q}(x)$, so $\overline{\Q}[x,y]/(y^2-F(x)g(x))$ is an integral
+domain and $X$ is smooth, projective, and geometrically irreducible of degree~$2$
+over $\PP^1_\Q$ with $2e+4$ ramification points (all with ramification index
+$2$ at the roots of $Fg$) and unramified over $x=\infty$. By the Riemann--Hurwitz formula $2g_X-2 = 2(2g_{\PP^1}-2)+\sum_P (e_P-1)$
+(where $g_X$ denotes the genus of $X$ and $g_{\PP^1}=0$),
+\[
+ 2g_X-2 = 2(-2)+(2e+4) = 2e,
+\]
+so $g_X=e+1$, giving $g_{C_m}=m+3$ and $g_H=2$.
+
+We next construct the family of double covers of $X$ parametrized by square
+classes in $\Q^\times/\Q^{\times 2}$. Every class in $\Q^\times/\Q^{\times 2}$
+has a unique representative $d\in\Z\setminus\{0\}$ that is \emph{signed
+squarefree}, meaning $v_p(d)\in\{0,1\}$ for every prime $p$ (so $d=\pm\prod p$).
+
+\begin{proposition}[Smooth projective double covers and twists]\label{prop:covers}
+For each signed squarefree integer $d\in\Z\setminus\{0\}$, define $D_d/\Q$ by
+gluing the two affine varieties
+\begin{align*}
+ V_{d,0} &= \Spec\Q[x,u,v]/\bigl(du^2-F(x),\; dv^2-g(x)\bigr),\\
+ V_{d,\infty} &= \Spec\Q[t,U,V]/\bigl(dU^2-\widetilde{F}(t),\; dV^2-(1+t^4)\bigr)
+\end{align*}
+along $x\neq 0$ and $t\neq 0$ via $t=1/x$, $U=t^e u$, and $V=t^2 v$. Define a
+morphism $\rho_d\colon D_d\to X$ by
+\[
+ \rho_d(x,u,v)=(x,duv)\quad\text{on }V_{d,0}\to U_0,\qquad
+ \rho_d(t,U,V)=(t,dUV)\quad\text{on }V_{d,\infty}\to U_\infty.
+\]
+\begin{enumerate}
+ \item[\textup{(a)}] $D_d$ is a smooth, projective, geometrically connected
+ curve over $\Q$ of genus $2g_X-1=2e+1$ (genus $2m+5$ for $C_m$ and genus
+ $3$ for $H$), and $\rho_d\colon D_d\to X$ is a finite étale morphism of
+ degree~$2$.
+ \item[\textup{(b)}] On $D_1$, the involution $\iota(x,u,v)=(x,-u,-v)$
+ (extending to $(t,U,V)\mapsto (t,-U,-V)$ on $V_{1,\infty}$) makes
+ $\rho_1\colon D_1\to X$ an $X$-torsor under $\mu_2$. Under the Kummer
+ isomorphism $H^1(\Q,\mu_2)\cong\Q^\times/\Q^{\times 2}$, the twist $D_1^{[d]}$
+ corresponding to the class $[d]\in\Q^\times/\Q^{\times 2}$ is isomorphic
+ over $X$ to $\rho_d\colon D_d\to X$.
+ \item[\textup{(c)}] On $D_1$, the coordinate projection $(x,u,v)\mapsto (x,v)$
+ (and $(t,U,V)\mapsto (t,V)$ at infinity) defines a finite $\Q$-morphism
+ $q\colon D_1\to B$ of degree~$2$ onto the smooth projective curve $B/\Q$
+ attached to $v^2=x^4+1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) On the overlap $x\neq 0$, $(dUV)^2=\widetilde{F}(t)\widetilde{g}(t)$, and
+$t^{e+2}(duv)=d(t^e u)(t^2 v)=dUV$, so the gluing map and $\rho_d$ are
+well-defined and compatible. Projectivity follows from the finite morphism
+$x\colon D_d\to \PP^1_\Q$ (defined by $x$ on $V_{d,0}$ and $t$ on
+$V_{d,\infty}$): over $\PP^1\setminus\{\infty\}$ the ring
+$\Q[x,u,v]/(du^2-F(x),dv^2-g(x))$ is finite over $\Q[x]$ (generated as a
+module by $1,u,v,uv$), and over $\PP^1\setminus\{0\}$ the ring
+$\Q[t,U,V]/(dU^2-\widetilde{F}(t),dV^2-(1+t^4))$ is finite over $\Q[t]$, so
+$D_d\to\PP^1_\Q$ is finite and hence $D_d$ is projective.
+
+To check smoothness of $D_d$ at every point over $\overline{\Q}$, evaluate the
+Jacobian matrix of $(du^2-F(x),dv^2-g(x))$ on $V_{d,0}$ with respect to
+$(x,u,v)$:
+\[
+ J_0(x,u,v)=\begin{pmatrix} -F'(x) & 2du & 0 \\ -g'(x) & 0 & 2dv \end{pmatrix}.
+\]
+Its three $2\times 2$ minors are $4d^2 uv$, $2du\,g'(x)$, and $-2dv\,F'(x)$.
+By Lemma~\ref{lem:separable}, $F$ and $g$ have no common root, so $u$ and $v$
+cannot both vanish; moreover, at any root of $F$ we have $F'(x)\neq 0$, and at
+any root of $g$ we have $g'(x)\neq 0$. Hence at least one $2\times 2$ minor is
+nonzero at every point of $V_{d,0}(\overline{\Q})$. At $t=0$ on $V_{d,\infty}$,
+we have $dU^2=1$ and $dV^2=1$, so the minor $4d^2 UV$ equals $\pm 4d\neq 0$.
+Thus $D_d$ is smooth of pure dimension~$1$ over $\Q$.
+
+For geometric connectedness, let $K=\overline{\Q}(x)$. Because $F$, $g$, and
+$Fg$ are separable of positive even degrees, each has a simple root in
+$\overline{\Q}$ (giving odd valuation at that root), so $F$, $g$, and $Fg$
+are all nonsquares in $K^\times$. Therefore $[K(\sqrt{F/d},\sqrt{g/d}):K]=4$.
+The affine coordinate ring $A_{\overline{\Q}}=\overline{\Q}[x,u,v]/(du^2-F,dv^2-g)$
+is free of rank~$4$ over $\overline{\Q}[x]$ (with basis $1,u,v,uv$) and
+therefore embeds into its localization $A_{\overline{\Q}}\otimes_{\overline{\Q}[x]} K
+\cong K(\sqrt{F/d},\sqrt{g/d})$, which is a field. Hence $A_{\overline{\Q}}$
+is an integral domain; since $V_{d,0,\overline{\Q}}$ is dense in the smooth
+curve $D_{d,\overline{\Q}}$, it follows that $D_{d,\overline{\Q}}$ is
+irreducible and connected.
+
+Since $\rho_d\colon D_d\to X$ is a dominant finite morphism between smooth
+projective curves over $\Q$ (and $x\colon D_d\to\PP^1$ has degree~$4$ while
+$x\colon X\to\PP^1$ has degree~$2$), $\rho_d$ is finite and flat of degree~$2$.
+Étaleness holds when every geometric fiber over $X(\overline{\Q})$ consists of
+two distinct points. Over a point $(x_0,y_0)\in U_0(\overline{\Q})$ with
+$y_0\neq 0$, $u$ and $v$ are nonzero, giving two solutions
+$\pm\bigl(u_0,\,y_0/(du_0)\bigr)$ where $du_0^2=F(x_0)$. Over $(x_0,0)\in
+U_0(\overline{\Q})$ with $F(x_0)=0$, we have $u=0$ and $g(x_0)\neq 0$, giving
+the two distinct points $(x_0,0,\pm\sqrt{g(x_0)/d})$. Over $(x_0,0)$ with
+$g(x_0)=0$, we have $v=0$ and $F(x_0)\neq 0$, giving the two distinct points
+$(x_0,\pm\sqrt{F(x_0)/d},0)$. Finally, over $(0,w_0)\in U_\infty(\overline{\Q})$
+(where $w_0=\pm 1$), the equations $dU^2=1$, $dV^2=1$, $dUV=w_0$ have two
+distinct solutions $(U,V)=\pm(U_0,w_0/(dU_0))$ with $U_0=\sqrt{1/d}$. Hence
+$\rho_d\colon D_d\to X$ is finite étale of degree~$2$. By Riemann--Hurwitz applied to the unramified degree-$2$ map $\rho_d$,
+$2g_{D_d}-2=2(2g_X-2)$, so $g_{D_d}=2g_X-1=2e+1$.
+
+(b) The involution $\iota$ preserves $u^2=F(x)$ and $v^2=g(x)$ and leaves $y=uv$
+fixed. On the affine coordinate ring $R=\Q[x,u,v]/(u^2-F(x),v^2-g(x))$, which
+is generated over $\Q[x]$ by $1,u,v,uv$, the involution acts by $+1$ on
+$1,uv$ and by $-1$ on $u,v$, so its invariant subring is
+$R^\iota=\Q[x,uv]/((uv)^2-F(x)g(x))$, the coordinate ring of $U_0$ (and
+similarly $U_\infty$ at infinity). Since $\iota$ acts freely on $D_1$ (no
+point has $u=v=0$), $\rho_1\colon D_1\to X$ is an $X$-torsor under $\mu_2$
+(identifying $\mu_2=\{\pm 1\}$ via $\zeta\cdot (x,u,v)=(x,\zeta u,\zeta v)$).
+The Kummer exact sequence $1\to\mu_2\to\mathbb{G}_m\xrightarrow{(\cdot)^2}\mathbb{G}_m\to 1$
+and Hilbert's Theorem~90 ($H^1(\Q,\mathbb{G}_m)=0$) yield the isomorphism
+$\Q^\times/\Q^{\times 2}\xrightarrow{\sim} H^1(\Q,\mu_2)$ sending $[d]$ to the
+$1$-cocycle $c(\sigma)=\sigma(\sqrt{d})/\sqrt{d}\in\{\pm 1\}$ for
+$\sigma\in G_\Q$. Twisting $D_1$ by $c$ gives $D_1^{[d]}$ with modified Galois
+action $\sigma_{\mathrm{tw}}(u,v)=(c(\sigma)\sigma(u),\,c(\sigma)\sigma(v))$.
+In the coordinates $(u',v')=(u/\sqrt{d},v/\sqrt{d})$ over $\overline{\Q}$, we
+have
+\[
+ \sigma_{\mathrm{tw}}(u')
+ =\frac{c(\sigma)\sigma(u)}{\sigma(\sqrt{d})}
+ =\frac{c(\sigma)\sigma(u)}{c(\sigma)\sqrt{d}}
+ =\frac{\sigma(u)}{\sqrt{d}},
+\]
+so $u',v'$ are invariant under the twisted Galois action because the coordinate
+functions $u,v$ of $D_1$ are defined over $\Q$ (hence $\sigma(u)=u$ and
+$\sigma(v)=v$). Moreover, $(u',v')$ satisfy $d u'{}^2=F(x)$, $d v'{}^2=g(x)$,
+and $y=uv=du'v'$. These are precisely the equations of $D_d$ with
+$\rho_d(x,u',v')=(x,du'v')$.
+
+(c) Dropping $u$ (and $U$ at infinity) maps $V_{1,0}$ to
+$\Spec\Q[x,v]/(v^2-g(x))$ and $V_{1,\infty}$ to
+$\Spec\Q[t,V]/(V^2-(1+t^4))$ consistently with $V=t^2 v$. Because
+$K(\sqrt{F},\sqrt{g})$ has degree~$2$ over $K(\sqrt{g})$, $q$ is a finite
+morphism of degree~$2$.
+\end{proof}
+
+\begin{remark}\label{rem:rescaling}
+Over any field extension $L/\Q$ and for any $d_1,d_2\in L^\times$ with
+$d_2=c^2 d_1$ ($c\in L^\times$), the curves $D_{d_1}$ and $D_{d_2}$ (defined
+by the same equations as in Proposition~\ref{prop:covers}) are isomorphic over
+$X_L$ via $(x,u',v')\mapsto (x,cu',cv')$. For $X=H$, the genus-$3$ cover
+$D_1\to H$ (together with its quotient elliptic curve $E\colon Y^2=X^3-4X$
+established in Lemma~\ref{lem:B-to-E}) appears in the Prym dataset of
+van~Bommel, Maistret, Shi, and Sutherland~\cite{vanBommelEtAl2026}
+(\texttt{hyp\_prym\_output.txt.gz}, lines~20842--20843); the explicit
+coordinate change is verified in Section~\ref{sec:literature}.
+\end{remark}
+
+\section{Local Solubility of Twists at Every Place}\label{sec:local}
+
+We now determine exactly which twists $D_d$ possess $\Q_v$-points (or real
+connected components) at every place $v\in M_\Q$. Recall Hensel's lemma over
+$\Z_p$: if $P(T)\in\Z_p[T]$ and $a_0\in\Z_p$ satisfy $v_p(P(a_0)) > 2v_p(P'(a_0))$,
+then there exists a unique root $\alpha\in\Z_p$ of $P$ with
+$v_p(\alpha-a_0) \ge v_p(P(a_0))-v_p(P'(a_0))$ (in particular, if $P(a_0)\equiv
+0\pmod p$ and $P'(a_0)\not\equiv 0\pmod p$, then $\alpha\equiv a_0\pmod p$).
+
+\begin{proposition}[Complete local solubility classification for $D_d$]\label{prop:local-twists}
+Let $X$ be either $C_m$ ($m\ge 1$) or $H$, and let $d\in\Z\setminus\{0\}$ be
+a signed squarefree integer.
+\begin{enumerate}
+ \item[\textup{(a)}] For every field $K/\Q$, the fiber $\rho_d^{-1}(\{\infty_+,\infty_-\})$ contains a $K$-point if and only if $d\in K^{\times 2}$. In particular, $D_1(\Q)$ lifts both $\infty_+$ and $\infty_-$, so $D_1(\Q_v)\neq\varnothing$ for all $v\in M_\Q$.
+ \item[\textup{(b)}] At $v=\infty$, $D_d(\R)\neq\varnothing$ if and only if $d>0$. Moreover, $|\pi_0(C_m(\R))|=2$ when $m$ is even, $|\pi_0(C_m(\R))|=1$ when $m$ is odd, and $|\pi_0(H(\R))|=1$.
+ \item[\textup{(c)}] For any prime $p$ dividing $d$ (including $p=2$), $D_d(\Q_p)=\varnothing$.
+ \item[\textup{(d)}] At $p=2$, $D_d(\Q_2)\neq\varnothing$ if and only if $d\in \Q_2^{\times 2}$ (equivalently, $2\nmid d$ and $d\equiv 1\pmod 8$).
+ \item[\textup{(e)}] Let $p$ be an odd prime not dividing $d$, and let $\epsilon\in\Z_p^\times\setminus\Z_p^{\times 2}$ be a non-square $p$-adic unit. Define
+ \[
+  r=\max_{B\in\{F,g\}} v_p\bigl(\Res(B,B')\bigr),\qquad N=2r+1.
+ \]
+ Then $D_d(\Q_p)\neq\varnothing$ whenever $d\in\Q_p^{\times 2}$. If $d/\epsilon\in\Q_p^{\times 2}$, we have $D_d(\Q_p)\neq\varnothing$ if and only if there exists $a\in\{0,1,\ldots,p^N-1\}$ such that both $F(a)/\epsilon$ and $g(a)/\epsilon$ are squares modulo $p^N$ (allowing $0\bmod p^N$). In particular, when $p\nmid \Res(F,F')\Res(g,g')$ (so $r=0$ and $N=1$), it suffices to check squares modulo $p$.
+ \item[\textup{(f)}] Globally, $D_d(\A_\Q)_\bullet\neq\varnothing$ if and only if $d=1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) On $V_{d,\infty}$, the fiber over $t=0$ is defined by $dU^2=1$ and
+$dV^2=1$, which has a solution $(U,V)\in K^2$ if and only if $d\in K^{\times 2}$.
+When $d=1$, $(t,U,V)=(0,1,1)$ lifts $\infty_+$ and $(0,1,-1)$ lifts
+$\infty_-$ (along with $(0,-1,-1)$ and $(0,-1,1)$, respectively).
+
+(b) For every $x\in\R$, $g(x)=x^4+1\ge 1>0$, and likewise $f_m(x)\ge 1>0$ and
+$h(x)=(x+1)^2+1\ge 1>0$, while at $t=0$ we have $1+t^4=1$ and
+$\widetilde{F}(0)=1$. Hence $dv^2=g(x)>0$ forces $d>0$ whenever
+$D_d(\R)\neq\varnothing$; conversely $d>0$ gives points
+$(0,\pm\sqrt{F(0)/d},\pm d^{-1/2})\in D_d(\R)$.
+
+To count $\pi_0(X(\R))$, note that $F(x)g(x)>0$ for all $x\in\R$, so the
+affine real locus $U_0(\R)$ consists of two disjoint connected graphs over
+$\R$, namely $\Gamma_\pm=\{(x,\pm\sqrt{F(x)g(x)}):x\in\R\}$. As $x\to+\infty$
+(so $t=1/x\to 0^+$), $w=y/x^n$ has the same sign as $y$, so $\Gamma_+$ approaches
+$\infty_+$ and $\Gamma_-$ approaches $\infty_-$. As $x\to-\infty$ (so
+$t\to 0^-$), $x^n$ has sign $(-1)^n$, so $\Gamma_+$ approaches $\infty_+$ if
+$n$ is even and $\infty_-$ if $n$ is odd. Thus $\Gamma_+$ and $\Gamma_-$ close
+into two disjoint circles when $n$ is even (which for $C_m$, $n=m+4$, means $m$
+even) and join at $\infty_\pm$ into a single connected circle when $n$ is odd
+(which holds for $C_m$ with $m$ odd and for $H$ where $n=3$).
+
+(c) Suppose $p\mid d$ and $P\in D_d(\Q_p)$. By part~(a), $d\notin\Q_p^{\times 2}$
+(since $v_p(d)=1$ is odd), so $P$ cannot lie over $x=\infty$. Thus $P$ is
+represented by $(x,u,v)\in\Q_p^3$ with $du^2=F(x)$ and $dv^2=g(x)$. If
+$v_p(x)<0$, then $v_p(g(x))=v_p(x^4+1)=4v_p(x)$ is even, whereas
+$v_p(dv^2)=1+2v_p(v)$ is odd (or $+\infty$), a contradiction. Hence $x\in\Z_p$,
+so $F(x),g(x)\in\Z_p$. Then $v_p(du^2)\ge 0$ and $v_p(du^2)=1+2v_p(u)$ (which
+is either an odd integer or $+\infty$), forcing $v_p(u)\ge 0$ and hence
+$v_p(du^2)\ge 1$; the same argument gives $v_p(dv^2)\ge 1$. Therefore
+$F(x)\in p\Z_p$ and $g(x)\in p\Z_p$. For $X=C_m$,~\eqref{eq:fm-bezout} gives
+$1=f_m(x)-x^{2m}g(x)\in p\Z_p$, impossible. For $X=H$,~\eqref{eq:hg-bezout}
+gives $3=(x^2-2x+2)h(x)-g(x)\in p\Z_p$, forcing $p=3$; however, for every
+$x\in\Z_3$, $x^4\equiv 0$ or $1\pmod 3$, so $g(x)=x^4+1\equiv 1$ or
+$2\pmod 3$, contradicting $g(x)\in 3\Z_3$. Therefore $D_d(\Q_p)=\varnothing$.
+
+(d) By part~(c), if $D_d(\Q_2)\neq\varnothing$ then $2\nmid d$, so
+$d\in\Z_2^\times$. Recall that a $2$-adic unit $u_0\in\Z_2^\times$ is a square
+in $\Q_2^\times$ if and only if $u_0\equiv 1\pmod 8$: every odd square satisfies
+$z^2\equiv 1\pmod 8$, and conversely if $u_0\equiv 1\pmod 8$ then $u_0$ has a
+square root in $\Z_2$ via Newton iteration $z_0=1$,
+$z_{k+1}=z_k-(z_k^2-u_0)/(2z_k)$ (since $v_2(z_k^2-u_0)\ge k+3$ increases by
+at least $1$ at each step, or by Hensel's lemma on $T^2-u_0$ at $z_0=1$,
+where $v_2(1-u_0)\ge 3 > 2v_2(2)=2$). Suppose $P\in D_d(\Q_2)$. If $P$ lies
+over $x=\infty$, part~(a) gives $d\in\Q_2^{\times 2}$. Otherwise $P=(x,u,v)$
+with $x\in\Q_2$. If $v_2(x)\ge 1$, then $x^4\in 16\Z_2$, so
+$g(x)=x^4+1\equiv 1\pmod{16}$; in particular $v_2(g(x))=0$, so
+$v\in\Z_2^\times$, $v^2\equiv 1\pmod 8$, and $d=g(x)/v^2\equiv 1\pmod 8$, hence
+$d\in\Q_2^{\times 2}$. If $v_2(x)\le -1$, putting $t=1/x\in 2\Z_2$ gives
+$1+t^4\equiv 1\pmod{16}$, so $V\in\Z_2^\times$ and $d=(1+t^4)/V^2\equiv 1\pmod 8$,
+again giving $d\in\Q_2^{\times 2}$. Finally, if $v_2(x)=0$ (that is,
+$x\in\Z_2^\times$), then $x^2\equiv 1\pmod 8$, so $x^4\equiv 1\pmod 8$ and
+$g(x)=x^4+1\equiv 2\pmod 8$, giving $v_2(g(x))=1$. On the other hand,
+$F(x)\in\Z_2$ satisfies $f_m(x)=1+x^{2m}g(x)\equiv 1+2\equiv 3\pmod 4$ and
+$h(x)=x^2+2x+2\equiv 1+2x+2\equiv 3+2x\equiv 1\pmod 2$, so $v_2(F(x))=0$.
+Comparing valuations in $dv^2=g(x)$ and $du^2=F(x)$ gives $2v_2(v)=1$ and
+$2v_2(u)=0$, a contradiction. Conversely, $d\in\Q_2^{\times 2}$ gives a point
+over $\infty_\pm$ by part~(a).
+
+(e) Note that for any $d$ with $p\nmid d$, either $d\in\Q_p^{\times 2}$ or
+$d/\epsilon\in\Q_p^{\times 2}$. Define $D_\epsilon/\Q_p$ by the same affine
+equations $\epsilon u^2=F(x)$, $\epsilon v^2=g(x)$ and infinity chart as in
+Proposition~\ref{prop:covers}; by Remark~\ref{rem:rescaling} over $\Q_p$,
+$D_d(\Q_p)$ is isomorphic to $D_1(\Q_p)$ or $D_\epsilon(\Q_p)$. Part~(a)
+handles $d\in\Q_p^{\times 2}$, so assume $d/\epsilon\in\Q_p^{\times 2}$ and
+work on $D_\epsilon(\Q_p)$.
+
+First suppose $P\in D_\epsilon(\Q_p)$. Since $\epsilon\notin\Q_p^{\times 2}$,
+part~(a) excludes $x=\infty$. If $v_p(x)<0$, then $t=1/x\in p\Z_p$, so
+$1+t^4\in 1+p\Z_p\subseteq \Z_p^{\times 2}$ by Hensel's lemma on $T^2-(1+t^4)$
+at $T=1$ (as $p$ is odd), forcing $\epsilon=(1+t^4)/V^2\in\Q_p^{\times 2}$, a
+contradiction. Hence $x\in\Z_p$ and therefore $u,v\in\Z_p$. Choosing
+$a\in\{0,1,\ldots,p^N-1\}$ with $a\equiv x\pmod{p^N}$ gives
+$F(a)/\epsilon\equiv u^2\pmod{p^N}$ and $g(a)/\epsilon\equiv v^2\pmod{p^N}$.
+
+Conversely, suppose $a\in\{0,1,\ldots,p^N-1\}$ satisfies
+$F(a)/\epsilon\equiv u_0^2\pmod{p^N}$ and $g(a)/\epsilon\equiv v_0^2\pmod{p^N}$
+for some integers $u_0,v_0$. Because $p$ is odd, a nonzero element
+$z\in\Z_p$ is a square in $\Q_p^\times$ if and only if $v_p(z)$ is even and
+$z/p^{v_p(z)}\bmod p$ is a nonzero square modulo $p$ (by Hensel's lemma on
+$T^2-z/p^{v_p(z)}$). Consequently, if a polynomial $B\in\{F,g\}$ satisfies
+$v_p(B(a))<N$ and $B(a)/\epsilon\equiv w_0^2\pmod{p^N}$, write
+$B(a)/\epsilon=w_0^2+p^N c$; since $v_p(B(a)/\epsilon)=v_p(B(a))<N$, it follows
+that $v_p(w_0^2)=v_p(B(a))$ is even and the leading unit part of
+$B(a)/\epsilon$ agrees modulo $p$ with that of $w_0^2$, so $B(a)/\epsilon\in
+\Q_p^{\times 2}$. Furthermore, for any $x\in a+p^N\Z_p$,
+$B(x)\equiv B(a)\pmod{p^N}$, so $B(x)/\epsilon\in\Q_p^{\times 2}$ for every
+such $x$ as well.
+
+By part~(c) (applied modulo $p$ to~\eqref{eq:fm-bezout} and~\eqref{eq:hg-bezout}),
+$F(a)$ and $g(a)$ cannot both vanish modulo $p$, so at least one of them is a
+$p$-adic unit, and in particular has $v_p=0<N$. If both $v_p(F(a))<N$ and
+$v_p(g(a))<N$, then taking $x=a$ itself gives $F(a)/\epsilon, g(a)/\epsilon
+\in\Q_p^{\times 2}$, hence a point in $D_\epsilon(\Q_p)$. Otherwise, exactly one
+$B\in\{F,g\}$ satisfies $v_p(B(a))\ge N=2r+1$, while the other polynomial
+$\widetilde{B}\in\{F,g\}\setminus\{B\}$ has $v_p(\widetilde{B}(a))=0$. If
+$B(a)=0$, then taking $x=a$ immediately yields $B(x)/\epsilon=0$ and
+$\widetilde{B}(x)/\epsilon\in\Z_p^{\times 2}$, hence a point in
+$D_\epsilon(\Q_p)$. Suppose therefore that $B(a)\neq 0$, so
+$N\le v_p(B(a))<\infty$, and write $k_0=v_p(B'(a))$. By the Bézout
+identity~\eqref{eq:bezout} for $(B,B')$,
+$M_1(a)B(a)+M_2(a)B'(a)=\Res(B,B')$, and since $v_p(B(a))\ge 2r+1 > r \ge
+v_p(\Res(B,B'))$, we must have
+\[
+ k_0=v_p(B'(a))\le v_p(\Res(B,B'))\le r.
+\]
+Hence $v_p(B(a))\ge 2r+1 \ge 2k_0+1$, so $2v_p(B(a))-2k_0\ge v_p(B(a))+1$.
+Because $B\in\Z[x]$, its Taylor coefficients $B^{(j)}(a)/j!$ ($j\ge 2$) are
+integers; thus for $x=a+p^{v_p(B(a))-k_0}z$ ($z\in\Z_p$),
+\[
+ B(x)=B(a)+B'(a)p^{v_p(B(a))-k_0}z+O(p^{2v_p(B(a))-2k_0}).
+\]
+Equivalently, $v_p(B(a))>2v_p(B'(a))$, so Hensel's lemma yields a root
+$\alpha\in\Z_p$ of $B$ satisfying $\alpha\equiv a\pmod{p^{v_p(B(a))-k_0}}$.
+Since $v_p(B(a))-k_0\ge (2r+1)-r=r+1\ge 1$, we have $\alpha\equiv a\pmod p$, so
+$\widetilde{B}(\alpha)\equiv\widetilde{B}(a)\not\equiv 0\pmod p$; since
+$v_p(\widetilde{B}(a))=0$ and $\widetilde{B}(a)/\epsilon$ is a nonzero square
+modulo $p$, Hensel's lemma gives $\widetilde{B}(\alpha)/\epsilon\in\Z_p^{\times 2}$.
+Setting $x=\alpha$, $u=0$ (or $v=0$ if $B=g$), and the square root of
+$\widetilde{B}(\alpha)/\epsilon$ produces a point in $D_\epsilon(\Q_p)$.
+
+(f) If $D_d(\A_\Q)_\bullet\neq\varnothing$, then $D_d(\R)\neq\varnothing$ gives
+$d>0$ by part~(b), and $D_d(\Q_p)\neq\varnothing$ for all primes $p$ gives
+$p\nmid d$ by part~(c). Since $d$ is a nonzero signed squarefree integer, this forces $d=1$ (and
+part~(d) independently rules out $d\not\equiv 1\pmod 8$ at $p=2$). Conversely, part~(a) gives $D_1(\Q)\neq\varnothing$,
+hence $D_1(\A_\Q)_\bullet\neq\varnothing$.
+\end{proof}
+
+\begin{remark}\label{rem:local-sol-example}
+In Proposition~\ref{prop:local-twists}(e), non-square unit classes can indeed be
+locally soluble at odd primes. For instance, on $X=H$ at $p=3$,
+Lemma~\ref{lem:separable}(b) gives $\Res(h,h')=-\Disc(h)=4$ and
+$\Res(g,g')=\Disc(g)=256$, so $r=0$ and $N=1$. Taking the non-square unit
+$\epsilon=2\in\Z_3^\times$ and $a=1$ yields $h(1)=5\equiv 2\pmod 3$ and
+$g(1)=2\pmod 3$, so $h(1)/2\equiv g(1)/2\equiv 1\pmod 3$, and indeed
+$D_2(\Q_3)\neq\varnothing$.
+\end{remark}
+
+\section{The Quartic Target, Rational Points, and Tate--Shafarevich Finiteness}\label{sec:rational-points}
+
+We next determine the rational points and arithmetic invariants of the target
+curve $B\colon v^2=x^4+1$ appearing in Proposition~\ref{prop:covers}(c), and
+prove Theorem~\ref{thm:unconditional}(a).
+
+\begin{lemma}[Elliptic isomorphism and arithmetic of $B$]\label{lem:B-to-E}
+Let $B/\Q$ be the smooth projective curve attached to $v^2=x^4+1$, with
+points at infinity $\infty_{B,\pm}$ characterized by $t^2 v=\pm 1$ at $t=1/x=0$,
+and let $E/\Q$ be the elliptic curve with Weierstrass model
+\[
+ E\colon Y^2 = X^3 - 4X
+\]
+and identity $O=[0:1:0]$.
+\begin{enumerate}
+ \item[\textup{(a)}] The rational maps
+ \[
+  \varphi(x,v)=\left(\frac{2(v+1)}{x^2},\;\frac{4(v+1)}{x^3}\right),
+  \qquad
+  \psi(X,Y)=\left(\frac{2X}{Y},\;\frac{2X^3}{Y^2}-1\right)
+ \]
+ extend to mutually inverse $\Q$-isomorphisms $\varphi\colon B\xrightarrow{\sim} E$
+ and $\psi\colon E\xrightarrow{\sim} B$ sending
+ \[
+  (0,1)\longmapsto O,\qquad
+  (0,-1)\longmapsto (0,0),\qquad
+  \infty_{B,+}\longmapsto (2,0),\qquad
+  \infty_{B,-}\longmapsto (-2,0).
+ \]
+ \item[\textup{(b)}] $B(\Q)=\{(0,1),(0,-1),\infty_{B,+},\infty_{B,-}\}$ and
+ $E(\Q)=E[2](\Q)=\{O,(0,0),(2,0),(-2,0)\}$.
+ \item[\textup{(c)}] The Tate--Shafarevich group $\Sha(E/\Q)$ is finite, and in
+ particular its maximal divisible subgroup $\Sha(E/\Q)_{\mathrm{div}}$ is
+ trivial.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) On the open locus $x\neq 0$, $v\neq -1$ of $B$, setting $X=2(v+1)/x^2$
+and $Y=2X/x=4(v+1)/x^3$ gives
+\[
+ X^3-4X
+ =\frac{8(v+1)}{x^6}\bigl((v+1)^2-x^4\bigr)
+ =\frac{8(v+1)}{x^6}\bigl((v+1)^2-(v^2-1)\bigr)
+ =\frac{16(v+1)^2}{x^6}=Y^2.
+\]
+Conversely, on the open locus $Y\neq 0$ of $E$, setting $x=2X/Y$ and
+$v=X x^2/2-1=2X^3/Y^2-1$ gives
+\[
+ v^2-1=(v-1)(v+1)=\frac{4X^3(X^3-Y^2)}{Y^4}
+ =\frac{4X^3(4X)}{Y^4}=\left(\frac{2X}{Y}\right)^4=x^4.
+\]
+Where both maps are defined,
+$\frac{2(v+1)}{x^2}=\frac{2(2X^3/Y^2)}{4X^2/Y^2}=X$ and
+$\frac{4(v+1)}{x^3}=\frac{2X}{x}=Y$, while $\frac{2X}{Y}=x$ and
+$\frac{2X^3}{Y^2}-1=\frac{Xx^2}{2}-1=v$. Thus $\varphi$ and $\psi$ are mutually
+inverse birational maps between smooth projective curves, hence extend
+uniquely to inverse $\Q$-isomorphisms.
+
+We check the images of the four points explicitly in local coordinates.
+\begin{itemize}
+ \item Near $(0,1)\in B$, $v+1\neq 0$, so writing $u_E=X/Y=x/2$ and
+ $s_E=1/Y=x^3/(4(v+1))$ on the projective model $Z Y^2=X^3-4XZ^2$ (with
+ $u_E=X/Y$ and $s_E=Z/Y$ regular near $O=[0:1:0]$), both $u_E$ and $s_E$
+ vanish at $(0,1)$, giving $\varphi(0,1)=O$. Conversely, near $O$ the projective
+ equation $s_E=u_E^3-4u_E s_E^2$ gives $u_E^3/s_E=1+4u_E s_E$, so
+ $x=2u_E$ and $v=2u_E^3/s_E-1=1+8u_E s_E$ are regular at $O$ with $\psi(O)=(0,1)$.
+ \item Near $(0,-1)\in B$, $v-1\neq 0$ and $v^2-1=x^4$ gives $v+1=x^4/(v-1)$,
+ so $X=2x^2/(v-1)$ and $Y=4x/(v-1)$ are regular at $(0,-1)$ with
+ $\varphi(0,-1)=(0,0)$. Conversely, near $(0,0)\in E$ the equation
+ $X(X^2-4)=Y^2$ gives $x=2X/Y=2Y/(X^2-4)$ and $v=X x^2/2-1$, which are regular
+ since $X^2-4\neq 0$, giving $\psi(0,0)=(0,-1)$.
+ \item Near $\infty_{B,\pm}$ in the infinity chart $t=1/x$, $V=t^2 v$
+ ($V^2=1+t^4$, $V(\infty_{B,\pm})=\pm 1$), we have $X=2(V+t^2)$ and
+ $Y=4t(V+t^2)$, which are regular at $t=0$ with values $(\pm 2,0)$. Conversely,
+ near $(\pm 2,0)\in E$ we have $X\neq 0$, so $t=Y/(2X)$ is regular and vanishes
+ at $(\pm 2,0)$, and $V=t^2 v=t^2(X x^2/2-1)=X/2-t^2=X/2-(X^3-4X)/(4X^2)=X/4+1/X$
+ is regular with value $\pm 2/4+1/(\pm 2)=\pm 1$, giving $\psi(\pm 2,0)=\infty_{B,\pm}$.
+\end{itemize}
+
+(b) Let $(x,v)\in B(\Q)$ be an affine rational point, and write $x=a/b$ in
+lowest terms with $a\in\Z$, $b\in\Z_{>0}$, and $\gcd(|a|,b)=1$. Then
+$(b^2 v)^2=a^4+b^4\in\Z$, so $c=b^2 v\in\Z$. By Fermat's theorem on
+$a^4+b^4=c^2$ (infinite descent), there are no integer solutions with
+$ab\neq 0$. Since $b>0$, this forces $a=0$, hence $x=0$ and $v=\pm 1$. Together
+with $\infty_{B,\pm}$, this gives $B(\Q)=\{(0,1),(0,-1),\infty_{B,+},\infty_{B,-}\}$,
+and part~(a) transfers this list to $E(\Q)=E[2](\Q)$.
+
+(c) The curve $E\colon Y^2=X^3-4X$ is the congruent-number elliptic curve
+$E^{(2)}\colon Y^2=X^3-2^2 X$ corresponding to $n=2$ in
+Tunnell~\cite{Tunnell1983}. Let $L(E,s)$ denote its Hasse--Weil $L$-series
+(analytically continued to all $s\in\C$ since $E/\Q$ has complex
+multiplication by $\Z[i]$ and is modular). By Theorem~3 of
+Tunnell~\cite{Tunnell1983} (the even-$n$ branch, applied with odd squarefree
+parameter $d_{\mathrm{T}}=1$, noting that $E^{(2)}$ is the quadratic twist of
+$Y^2=X^3-X$ by $2$), the central value $L(E,1)$ is a nonzero positive multiple
+of $b(1)^2$, where $b(1)$ is the coefficient of $q^1$ in the weight-$3/2$
+modular form
+\[
+ q\prod_{n=1}^{\infty}(1-q^{8n})(1-q^{16n})\sum_{j\in\Z}q^{4j^2}
+ = q + O(q^5).
+\]
+Since $b(1)=1\neq 0$, we have $L(E,1)>0$. By the Gross--Zagier--Kolyvagin
+theorem~\cite{GrossZagier1986,Kolyvagin1990} for modular elliptic curves over
+$\Q$ with $L(E,1)\neq 0$, the Tate--Shafarevich group $\Sha(E/\Q)$ is finite
+(see also Stoll~\cite[Theorem~8.6]{Stoll2007}, which explicitly records this
+proved case). Consequently $\Sha(E/\Q)_{\mathrm{div}}=0$.
+\end{proof}
+
+We now prove Theorem~\ref{thm:unconditional}(a) by two complementary routes:
+first by descent from $X$ to $D_1$ and $B$, and second by a direct elementary
+coprime-numerator proof for $C_m$ (which is also formalized in Lean~4).
+
+\begin{proof}[Proof of Theorem~\ref{thm:unconditional}(a)]
+Let $P\in X(\Q)$. Since $\rho_1\colon D_1\to X$ is a $\mu_2$-torsor
+(Proposition~\ref{prop:covers}(b)), the fiber $(\rho_1)_P$ defines a class
+$[d]\in H^1(\Q,\mu_2)\cong\Q^\times/\Q^{\times 2}$ such that $P$ lifts to a
+$\Q$-rational point $\widetilde{P}\in D_d(\Q)$. In particular
+$D_d(\A_\Q)_\bullet\neq\varnothing$, so Proposition~\ref{prop:local-twists}(f)
+forces $d=1$ and $\widetilde{P}\in D_1(\Q)$. Mapping $\widetilde{P}$ via
+$q\colon D_1\to B$ (Proposition~\ref{prop:covers}(c)) gives
+$q(\widetilde{P})\in B(\Q)=\{(0,1),(0,-1),\infty_{B,+},\infty_{B,-}\}$ by
+Lemma~\ref{lem:B-to-E}(b). Consequently the $x$-coordinate of $P$ can only be
+$0$ or $\infty$.
+\begin{itemize}
+ \item For $X=C_m$ ($m\ge 1$), at $x=0$ we have $f_m(0)g(0)=1\cdot 1=1$, giving
+ the two rational affine points $(0,1)$ and $(0,-1)$, and at $x=\infty$ we have
+ $\infty_\pm$ from Section~\ref{sec:defs}. Thus
+ $C_m(\Q)=\{(0,1),(0,-1),\infty_+,\infty_-\}$.
+ \item For $X=H$, at $x=0$ we have $h(0)g(0)=2\cdot 1=2$, which is not a
+ square in $\Q$, so $H$ has no rational point with $x=0$. At $x=\infty$ we have
+ $\infty_\pm$. Thus $H(\Q)=\{\infty_+,\infty_-\}$. (Up to $x\mapsto -x$, $H$
+ appears in the small-coefficient genus-$2$ experiment of Bruin and
+ Stoll~\cite{BruinStoll2008}, where \texttt{Solvable.m} at line~43516 records
+ \texttt{Inf} for point existence; see Section~\ref{sec:literature} and
+ Stoll~\cite[Section~7.1]{Stoll2011Survey}.)
+\end{itemize}
+
+For $C_m$, we also record the direct elementary proof of the affine
+classification. Suppose $(x,y)\in\Q^2$ satisfies $y^2=f_m(x)g(x)$ with $m\ge 1$.
+Since $f_m$ and $g$ are even polynomials, we have $f_m(x)=f_m(|x|)$ and
+$g(x)=g(|x|)$. Write $|x|=a/b$ with $a,b\in\Z$, $a\ge 0$, $b>0$, and
+$\gcd(a,b)=1$. Put
+\[
+ A=a^4+b^4,\qquad B_0=b^{2m+4}+a^{2m}A.
+\]
+Multiplying $y^2=\bigl(1+(a/b)^{2m}((a/b)^4+1)\bigr)\bigl((a/b)^4+1\bigr)$ by
+$b^{2m+8}$ yields
+\[
+ (y b^{m+4})^2 = A\,B_0.
+\]
+Since $y\in\Q$ and $A B_0\in\Z$, we have $yb^{m+4}\in\Z$. Because
+$\gcd(a,b)=1$, we have $\gcd(A,b^4)=\gcd(a^4,b^4)=1$, hence $\gcd(A,b)=1$ and
+$\gcd(A,b^{2m+4})=1$. Therefore
+\[
+ \gcd(A,B_0)=\gcd(A,b^{2m+4}+a^{2m}A)=\gcd(A,b^{2m+4})=1.
+\]
+Since $A$ and $B_0$ are positive coprime integers whose product is a square,
+$A=a^4+b^4$ is itself a square $c^2$ ($c\in\Z$). By Fermat's theorem on
+$a^4+b^4=c^2$, $ab=0$; since $b>0$, this gives $a=0$, hence $x=0$ and $y=\pm 1$.
+\end{proof}
+
+\section{Finite Descent, Selmer Sections, and Conditional Global Sections}\label{sec:descent-sections}
+
+In this section we prove Theorem~\ref{thm:unconditional}(b)--(c) and
+Theorem~\ref{thm:sections-conditional}. To avoid any numbering ambiguity, we
+note explicitly that both Stoll~\cite{Stoll2007} and
+OpenAI~\cite{OpenAI2026PadicSection} contain a result numbered Theorem~8.2; we
+always identify each citation by author name.
+
+\subsection{Finite descent on the double cover and the base curve}\label{sec:descent}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unconditional}(b)]
+We carry out the descent argument in two stages, first on $D_1$ and then down
+to $X$, checking every step against Stoll's 2017 errata~\cite{Stoll2017Errata}.
+
+\medskip\noindent\emph{Step 1: Descent on $D_1$.}
+By Proposition~\ref{prop:covers}(c) and Lemma~\ref{lem:B-to-E}(a), the
+composition $\varphi\circ q\colon D_1\to E$ is a nonconstant $\Q$-morphism
+from the smooth projective geometrically connected curve $D_1$ to the elliptic
+curve $E/\Q$. By Lemma~\ref{lem:B-to-E}(b)--(c), $E(\Q)$ is finite and
+$\Sha(E/\Q)_{\mathrm{div}}=0$. By Stoll~\cite[Proposition~8.5 and Theorem~8.6]{Stoll2007} (which build on
+Stoll~\cite[Proposition~5.9, Corollary~6.2, and Theorem~8.2]{Stoll2007}), any
+curve admitting a nonconstant
+$\Q$-morphism to an abelian variety $A/\Q$ with $A(\Q)$ finite and
+$\Sha(A/\Q)_{\mathrm{div}}=0$ satisfies
+\[
+ D_1(\A_\Q)_\bullet^{\fab}=\delta(D_1(\Q)).
+\]
+Let us verify that Stoll's 2017 errata~\cite{Stoll2017Errata} leave this
+conclusion completely intact. Section~1 of~\cite{Stoll2017Errata} removes
+complex places from the definition of $V(\A_\Q)_\bullet$ (already incorporated
+in Section~\ref{sec:defs} above). Section~3 of~\cite{Stoll2017Errata} corrects
+the real-place reasoning in the proof of~\cite[Proposition~8.5]{Stoll2007}:
+two points in the same connected component of $D_1(\R)$ need not lie in the
+same finite fiber of a morphism $D_1\to E$, so the repaired proof notes that
+lying in the finite preimage over $E(\Q)$ at all finite primes (which form a
+set of places of Dirichlet density~$1$, meaning natural density $1$ as the
+norm bound tends to infinity) already suffices to invoke
+Stoll~\cite[Theorem~8.2]{Stoll2007}, preserving the statement
+of~\cite[Theorem~8.6]{Stoll2007} in full with the real-component factor
+retained in the modified adelic space. By the chain of
+inclusions~\eqref{eq:descent-chain} applied to $D_1$, we obtain
+\begin{equation}\label{eq:D1-descent}
+ D_1(\A_\Q)_\bullet^{\fcov}
+ = D_1(\A_\Q)_\bullet^{\fsol}
+ = D_1(\A_\Q)_\bullet^{\fab}
+ = \delta(D_1(\Q)).
+\end{equation}
+
+\medskip\noindent\emph{Step 2: Descent from $D_1$ back to $X$.}
+For $*\in\{\fcov,\fsol\}$, we apply Stoll's torsor-lifting formula~\cite[Proposition~5.17]{Stoll2007}:
+\begin{equation}\label{eq:stoll-517}
+ X(\A_\Q)_\bullet^* = \bigcup_{[d]\in H^1(\Q,\mu_2)} \rho_d\bigl(D_d(\A_\Q)_\bullet^*\bigr).
+\end{equation}
+For $*=\fsol$, Proposition~5.17 of~\cite{Stoll2007} requires the structure group
+$G=\mu_2$ of the torsor $D_1\to X$ to be solvable, which holds because $\mu_2$
+is abelian of order~$2$. Note that~\eqref{eq:stoll-517} asserts that every
+point $P\in X(\A_\Q)_\bullet^*$ lifts on some global twist $D_d$ to a point
+$\widetilde{P}\in D_d(\A_\Q)_\bullet^*$ that itself survives all finite (or
+finite solvable) descent obstructions on $D_d$.
+
+Let us also verify that Stoll's 2017 errata~\cite{Stoll2017Errata} preserve~\eqref{eq:stoll-517}
+for $*=\fcov$ and $*=\fsol$. Section~2 of~\cite{Stoll2017Errata} corrects an
+error in~\cite{Stoll2007} concerning connected components of torsors over $\R$
+(where a real connected component of a torsor need not be a torsor under the
+stabilizer) by proving Lemma~$5.5'$ and explicitly retaining~\cite[Proposition~5.17]{Stoll2007}
+for $\fcov$ and $\fsol$, while removing the abelian assertion in Lemma~5.7(1),
+adjusting Section~5.8, and restricting Propositions~5.14--5.15 to inclusion in
+the abelian case. That is why Theorem~\ref{thm:unconditional}(b) is stated for
+$\fcov$ and $\fsol$ (matching Stoll~\cite[Proposition~8.4]{Stoll2007}) and does
+not claim $X(\A_\Q)_\bullet^{\fab}=\delta(X(\Q))$ on the base curve $X$.
+
+By Proposition~\ref{prop:local-twists}(f), $D_d(\A_\Q)_\bullet=\varnothing$
+for every signed squarefree $d\neq 1$, so only the $d=1$ term in~\eqref{eq:stoll-517}
+can be nonempty. Combining~\eqref{eq:stoll-517},~\eqref{eq:D1-descent}, and
+the fact that $\rho_1\colon D_1(\Q)\to X(\Q)$ has image $X(\Q)$ (since every
+$a\in X(\Q)$ lifts to $D_d(\Q)$ for some $d$ and hence to $D_1(\Q)$ by
+Proposition~\ref{prop:local-twists}(f)) gives
+\begin{align*}
+ \delta(X(\Q))
+ &\subseteq X(\A_\Q)_\bullet^{\fcov}
+ \subseteq X(\A_\Q)_\bullet^{\fsol}\\
+ &=\rho_1\bigl(D_1(\A_\Q)_\bullet^{\fsol}\bigr)
+ =\rho_1\bigl(\delta(D_1(\Q))\bigr)
+ =\delta\bigl(\rho_1(D_1(\Q))\bigr)
+ =\delta(X(\Q)).
+\end{align*}
+Thus $X(\A_\Q)_\bullet^{\fcov}=X(\A_\Q)_\bullet^{\fsol}=\delta(X(\Q))$.
+\end{proof}
+
+\subsection{Selmer sections and conditional full sections}\label{sec:sections}
+
+\begin{lemma}[Injectivity of the point-section map]\label{lem:kappa-inj}
+Let $X$ be a smooth proper geometrically connected curve of genus $g_X\ge 1$
+over a field $K$ that is either $\Q$ or $\Q_p$ for a prime $p$, and assume
+$X(K)\neq\varnothing$. Then the point-section map $\kappa_X\colon X(K)\to\Sec(X/K)$
+is injective.
+\end{lemma}
+
+\begin{proof}
+Fix a $K$-rational base point $a_0\in X(K)$ (for our curves $C_m$ and $H$, we
+take $a_0=\infty_+$), let $J=\Jac(X)$ be the Jacobian of $X$, and let
+$j\colon X\hookrightarrow J$ be the Abel--Jacobi closed immersion sending a
+point $P$ to the divisor class $[P-a_0]$. Since $X$ has genus $g_X\ge 1$, $j$ is
+injective on $K$-rational points.
+
+Suppose $a,b\in X(K)$ satisfy $\kappa_X(a)=\kappa_X(b)$ in $\Sec(X/K)$. By
+functoriality of the arithmetic fundamental group, pushing forward the
+conjugacy classes $[s_a]$ and $[s_b]$ along $j_*\colon\pi_1(X)\to\pi_1(J)$
+gives $\kappa_J(j(a))=\kappa_J(j(b))$ in $\Sec(J/K)$. For every integer
+$n\ge 1$, because $K$ has characteristic~$0$, the multiplication-by-$n$ isogeny
+$[n]\colon J\to J$ is a finite étale Galois cover with abelian Galois group
+$J[n](\overline{K})$; the corresponding quotient of $\pi_1(J)$ computes the
+Kummer map $\delta_n\colon J(K)/nJ(K)\hookrightarrow H^1(K,J[n])$ (see
+Stix~\cite[Section~6.2]{Stix2013Book} or
+Harari--Stix~\cite[Section~1]{HarariStix2012}), and a point section class $[s_Q]$ for $Q\in J(K)$ determines $\delta_n(Q)$ by
+pulling back $[n]$ along $s_Q$ (changing $s_Q$ by $\pi_1(J_{\overline{K}})$-conjugacy
+alters the pulled-back $1$-cocycle by a $J[n](\overline{K})$-coboundary and
+hence preserves its class in $H^1(K,J[n])$).
+Since $\kappa_J(j(a))=\kappa_J(j(b))$, we obtain $j(a)-j(b)\in nJ(K)$ for
+every $n\ge 1$, that is,
+\[
+ j(a)-j(b)\in \bigcap_{n=1}^{\infty} nJ(K).
+\]
+If $K=\Q$, $J(\Q)$ is a finitely generated abelian group by the Mordell--Weil
+theorem, so $\bigcap_{n\ge 1} nJ(\Q)=\{0\}$. If $K=\Q_p$, Mattuck's theorem
+gives an open finite-index subgroup $U\subseteq J(\Q_p)$ isomorphic as a
+topological group to $\Z_p^{g_X}$ (see Koenigsmann~\cite[Section~2]{Koenigsmann2005}
+or Stix~\cite[Corollary~74]{Stix2013Book}). Writing $m=[J(\Q_p):U]$, every
+element of $J(\Q_p)$ multiplied by $m$ lands in $U$, so for every $k\ge 1$ we
+have $m p^k J(\Q_p)\subseteq p^k U$, and hence
+\[
+ \bigcap_{n=1}^{\infty} nJ(\Q_p)
+ \subseteq \bigcap_{k=1}^{\infty} m p^k J(\Q_p)
+ \subseteq \bigcap_{k=1}^{\infty} p^k U = \{0\}
+\]
+because $\bigcap_{k\ge 1} p^k \Z_p^{g_X}=\{0\}$. In both cases $j(a)=j(b)$, and
+injectivity of $j$ yields $a=b$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unconditional}(c)]
+Every rational point $a\in X(\Q)$ has $\operatorname{res}_v([s_a])=[s_{a_v}]$
+at every place $v\in M_\Q$ (where $a_v$ is the image of $a$ in $X(\Q_v)$), so
+$\kappa_X(X(\Q))\subseteq\Sec_{\mathrm{Sel}}(X/\Q)$. By
+Lemma~\ref{lem:kappa-inj} with $K=\Q$, $\kappa_X$ is injective.
+
+Conversely, let $[s]\in\Sec_{\mathrm{Sel}}(X/\Q)$ be a Selmer section class.
+By definition, for every prime $p$ there is a local point $P_p\in X(\Q_p)$
+with $\operatorname{res}_p([s])=[s_{P_p}]$, and at $v=\infty$ there is a real
+point $P_\infty\in X(\R)$ with $\operatorname{res}_\infty([s])=[s_{P_\infty}]$.
+Let $x(s)\in X(\A_\Q)_\bullet$ be the modified adelic point whose $p$-th
+component is $P_p$ for every prime $p$ and whose real component is the
+connected component of $P_\infty$ in $\pi_0(X(\R))$.
+
+We verify that $x(s)\in X(\A_\Q)_\bullet^{\fcov}$. Indeed, let $\rho\colon Y\to X$
+be any $X$-torsor under a finite $\Q$-group scheme $G$. By Cartier's theorem,
+$G$ is finite étale over $\Q$, so $\rho\colon Y\to X$ is a finite étale torsor
+and corresponds by Grothendieck~\cite[Expos\'e~V]{GrothendieckSGA1} to a
+continuous homomorphism $\pi_1(X,\bar{x})\to G(\overline{\Q})\rtimes G_\Q$
+compatible with the projection to $G_\Q$ (equivalently, a
+$G(\overline{\Q})$-torsor under $\pi_1(X,\bar{x})$). Composing with
+$s\colon G_\Q\to\pi_1(X,\bar{x})$ produces a continuous $1$-cocycle
+$G_\Q\to G(\overline{\Q})$, defining a global twist class $\xi\in H^1(\Q,G)$
+whose restriction to $G_{\Q_v}$ coincides with the pullback along
+$\operatorname{res}_v([s])=[s_{P_v}]$, namely the fiber class $[Y_{P_v}]\in
+H^1(\Q_v,G)$. Consequently, for every place $v\in M_\Q$, the twisted fiber
+$Y^\xi_{P_v}$ is trivial and therefore has a $\Q_v$-rational point lifting
+$P_v$. Projecting to $\pi_0(Y^\xi(\R))$ at $v=\infty$ shows that $x(s)$ lifts
+to $Y^\xi(\A_\Q)_\bullet$. (Equivalently, Harari--Stix~\cite[Theorem~2.1 and
+Remark~2.2(1)]{HarariStix2012} directly identify this Selmer lifting condition
+with $x(s)\in X(\A_\Q)_\bullet^{\fcov}$.)
+
+By Theorem~\ref{thm:unconditional}(b),
+$X(\A_\Q)_\bullet^{\fcov}=\delta(X(\Q))$, so there exists $a\in X(\Q)$ such
+that $x(s)=\delta(a)$. Therefore $P_p=a$ for every prime $p$, and at $v=\infty$
+the real point $P_\infty$ lies in the same connected component of $X(\R)$ as
+$a$. By the real section theorem of Mochizuki~\cite[Section~3]{Mochizuki2003}
+(see also Stix~\cite[Section~14]{Stix2013Book} and
+Bresciani--Vistoli~\cite[Introduction, Theorem]{BrescianiVistoli2020}),
+$\kappa_{X_\R}\colon X(\R)\to\Sec(X_\R/\R)$ factors through a bijection
+$\pi_0(X(\R))\xrightarrow{\sim}\Sec(X_\R/\R)$, so $[s_{P_\infty}]=[s_a]$ in
+$\Sec(X_\R/\R)$. Replacing $P_\infty$ by $a$ therefore still represents
+$\operatorname{res}_\infty([s])$, and the constant tuple $(a)_{v\in M_\Q}\in
+X(\A_\Q)$ is an ordinary adelic representative of the localizations of $s$.
+In the terminology of Stix~\cite[Section~3]{Stix2015}, the support $Z(s)$ of
+this tuple (its Zariski closure in $X$) is the finite closed subscheme
+$\{a\}\subseteq X$. Because $X$ is proper of genus $g_X\ge 2$, it is
+hyperbolic with no missing points at infinity (no cusps); Stix's finite-support
+theorem~\cite[Section~3 and Corollary~5]{Stix2015} (which proves that every
+non-cuspidal Selmer section with finite support $Z(s)$ arises from a rational
+point) implies that $[s]=[s_b]$ for some $b\in X(\Q)$. Since $\operatorname{res}_p([s_b])=[s_{b_p}]$
+agrees with $\operatorname{res}_p([s])=[s_{a_p}]$ at any finite prime $p$,
+Lemma~\ref{lem:kappa-inj} for $K=\Q_p$ forces $b=a$. Hence $[s]=[s_a]$, proving
+surjectivity onto $\Sec_{\mathrm{Sel}}(X/\Q)$.
+\end{proof}
+
+\begin{remark}\label{rem:stoll-birational}
+Stoll~\cite[Remark~8.9]{Stoll2007} already noted that finite-descent equality
+$X(\A_\Q)_\bullet^{\fcov}=\delta(X(\Q))$ yields the birational section
+conjecture (where sections of $\pi_1(X)$ are assumed to lift to sections of
+$\Gal(\overline{\Q(X)}/\Q(X))$) by combining Harari--Stix~\cite{HarariStix2012}
+and Koenigsmann~\cite{Koenigsmann2005}. Theorem~\ref{thm:unconditional}(c)
+instead assumes the Selmer condition on étale sections and invokes Stix's
+unconditional finite-support theorem~\cite{Stix2015}.
+\end{remark}
+
+We now turn to all continuous sections $\Sec(X/\Q)$ without any prior Selmer
+hypothesis. For reference clarity, we state Theorem~1.1 of
+OpenAI~\cite{OpenAI2026PadicSection} verbatim in substance:
+
+\medskip\noindent\textbf{Local $p$-adic section theorem}
+(\cite[Theorem~1.1]{OpenAI2026PadicSection}).
+\emph{For every prime $p$, every finite extension $k/\Q_p$, and every smooth
+proper geometrically connected curve $X/k$ of genus at least~$2$, the
+point-section map $\kappa_X\colon X(k)\to\Sec(X/k)$ is bijective.}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sections-conditional}]
+Let $X$ be $C_m$ ($m\ge 1$) or $H$, so $X$ has genus at least~$2$, and let
+$[s]\in\Sec(X/\Q)$. For every prime $p$, Theorem~1.1 of
+OpenAI~\cite{OpenAI2026PadicSection} (applied with $k=\Q_p$) gives a unique
+$P_p\in X(\Q_p)$ such that $\operatorname{res}_p([s])=[s_{P_p}]$. For
+$v=\infty$, the real section theorem~\cite{Mochizuki2003,Stix2013Book,BrescianiVistoli2020}
+implies that $\kappa_{X_\R}\colon X(\R)\to\Sec(X_\R/\R)$ is surjective, so
+$\operatorname{res}_\infty([s])=[s_{P_\infty}]$ for some $P_\infty\in X(\R)$.
+Hence every $[s]\in\Sec(X/\Q)$ lies in $\Sec_{\mathrm{Sel}}(X/\Q)$.
+Theorem~\ref{thm:unconditional}(c) and Theorem~\ref{thm:unconditional}(a) then
+yield the stated bijections.
+\end{proof}
+
+\begin{remark}[Scope of preprint verification]\label{rem:preprint-scope}
+In this paper we have audited the deduction in Section~8 of
+OpenAI~\cite[Proposition~8.1 and Theorem~8.2, pp.~19--20]{OpenAI2026PadicSection}
+from local $p$-adic section bijectivity to global point sections when
+$X(\A_\Q)_\bullet^{\fcov}=\delta(X(\Q))$ (which is the step reproduced in the
+proofs of Theorems~\ref{thm:unconditional}(c) and~\ref{thm:sections-conditional}).
+We do not independently verify the proof of local $p$-adic surjectivity
+(Theorem~1.1 of~\cite{OpenAI2026PadicSection}) in Sections~2--7 of that
+preprint.
+\end{remark}
+
+\section{\texorpdfstring{$\Q$}{Q}-Simplicity and Positive Rank of the Genus-Two Jacobian}\label{sec:jacobian}
+
+In this section we prove Theorem~\ref{thm:jacobian} for $H\colon y^2=S(x)$,
+where
+\[
+ S(x)=h(x)g(x)=(x^2+2x+2)(x^4+1)=x^6+2x^5+2x^4+x^2+2x+2.
+\]
+By Lemma~\ref{lem:separable}(b), $\Disc(S)=-82944=-2^{10}\cdot 3^4$. Because
+every prime $p\ge 5$ does not divide $2\Disc(S)$, the hyperelliptic equation
+$y^2=S(x)$ (with the infinity chart $w^2=t^6 S(1/t)$) defines a smooth
+projective curve over $\Z_p$, so $H$ has good reduction at $p\ge 5$.
+Consequently its Jacobian $J=\Jac(H)$ extends to a smooth projective abelian
+scheme over $\Z_p$ (that is, $J$ also has good reduction at every $p\ge 5$).
+
+\subsection{Point counts and Weil polynomials at \texorpdfstring{$p=5,7,11$}{p = 5, 7, 11}}\label{sec:counts}
+
+Fix a prime $p\in\{5,7,11\}$. Since $S\bmod p$ is a separable sextic over
+$\F_p$, the smooth projective curve $H_{\F_p}$ over $\F_p$ has $2$ points at
+infinity ($\infty_+$ and $\infty_-$) and affine points $(x,y)$ satisfying
+$y^2=S(x)$. For $i\in\{1,2\}$, write $N_i=\#H(\F_{p^i})$, and represent
+$\F_{p^2}$ explicitly as $\F_p[s]/(s^2-\nu)$ for a quadratic nonresidue
+$\nu\in\F_p^\times$ (taking $\nu=2$ for $p=5$, $\nu=3$ for $p=7$, and $\nu=2$
+for $p=11$). For any prime $\ell\neq p$, let
+$V_\ell J=\bigl(\varprojlim_k J[\ell^k](\overline{\F}_p)\bigr)\otimes_{\Z_\ell}\Q_\ell$
+be the $4$-dimensional $\ell$-adic Tate module of the reduced Jacobian
+$J_{\F_p}$, and let $\mathrm{Frob}_p$ denote the $p$-power geometric Frobenius
+endomorphism acting on $V_\ell J$.
+
+\begin{table}[ht]
+\centering
+\caption{Point counts on $H_{\F_{p^i}}$ and Frobenius characteristic polynomials $P_p(T)$ of $J=\Jac(H)$ at $p=5,7,11$.}
+\label{tab:weil}
+\small
+\begin{tabular}{@{} r r r l r @{}}
+\toprule
+$p$ & $N_1=\#H(\F_p)$ & $N_2=\#H(\F_{p^2})$ & $P_p(T)=\det(T-\mathrm{Frob}_p\mid V_\ell J)$ & $\#J(\F_p)=P_p(1)$ \\
+\midrule
+$5$  & $6$  & $30$  & $T^4+2T^2+25$             & $28$  \\
+$7$  & $12$ & $54$  & $T^4+4T^3+10T^2+28T+49$   & $92$  \\
+$11$ & $12$ & $142$ & $T^4+10T^2+121$           & $132$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Frobenius polynomials at $p=5,7,11$]\label{lem:weil}
+For $p\in\{5,7,11\}$, the point counts $N_1=\#H(\F_p)$, $N_2=\#H(\F_{p^2})$,
+the characteristic polynomial $P_p(T)=\det(T-\mathrm{Frob}_p\mid V_\ell J)$
+($\ell\neq p$), and the group order $\#J(\F_p)=P_p(1)$ are given by
+Table~\ref{tab:weil}.
+\end{lemma}
+
+\begin{proof}
+Direct exhaustive enumeration over $\F_p$ and $\F_p[s]/(s^2-\nu)$ (verified
+independently both in Python and in Lean~4; see Section~\ref{sec:lean}) yields
+\[
+ (N_1,N_2)=
+ \begin{cases}
+  (6,30), & p=5,\\
+  (12,54), & p=7,\\
+  (12,142), & p=11.
+ \end{cases}
+\]
+For instance, at $p=5$, evaluating $S(x)\bmod 5$ for $x=0,1,2,3,4$ yields
+$2,0,0,4,2$, giving $0+1+1+2+0=4$ affine points and $N_1=2+4=6$.
+
+For a smooth projective curve $H_{\F_p}$ of genus~$2$, let
+$\alpha_1,\alpha_2,\alpha_3,\alpha_4\in\C$ be the eigenvalues of
+$\mathrm{Frob}_p$ on $V_\ell J$. By the Weil conjectures and Poincaré duality
+(the Riemann hypothesis and functional equation for curves over finite fields),
+these four eigenvalues satisfy $|\alpha_j|=\sqrt{p}$ and pair up so that each
+$\alpha_j$ pairs with $p/\alpha_j$, yielding the palindromic characteristic
+polynomial
+\[
+ P_p(T)=\prod_{j=1}^4 (T-\alpha_j) = T^4 - aT^3 + bT^2 - paT + p^2,
+\]
+where $a=\sum_{j=1}^4\alpha_j$ and $b=\sum_{1\le i<j\le 4}\alpha_i\alpha_j$
+are integers. By the Grothendieck--Lefschetz trace formula on $H_{\F_p}$ (since
+$H^1_{\text{\'et}}(H_{\overline{\F}_p},\Q_\ell)$ is dual to $V_\ell J$ after
+a Tate twist, so the Frobenius eigenvalues on $H^1$ are $\alpha_1,\ldots,\alpha_4$),
+\[
+ N_1 = p+1 - \sum_{j=1}^4\alpha_j = p+1 - a,\qquad
+ N_2 = p^2+1 - \sum_{j=1}^4\alpha_j^2.
+\]
+Hence $a=p+1-N_1$, and from $a^2 - \sum_{j=1}^4\alpha_j^2 = 2b$ we obtain
+\[
+ b = \frac{a^2 - (p^2+1-N_2)}{2}.
+\]
+Substituting the three pairs $(p,N_1,N_2)$ from Table~\ref{tab:weil} gives:
+\begin{itemize}
+ \item $p=5$: $a=6-6=0$, $b=(0-26+30)/2=2$, so $P_5(T)=T^4+2T^2+25$ and $\#J(\F_5)=P_5(1)=28$.
+ \item $p=7$: $a=8-12=-4$, $b=(16-50+54)/2=10$, so $P_7(T)=T^4+4T^3+10T^2+28T+49$ and $\#J(\F_7)=P_7(1)=92$.
+ \item $p=11$: $a=12-12=0$, $b=(0-122+142)/2=10$, so $P_{11}(T)=T^4+10T^2+121$ and $\#J(\F_{11})=P_{11}(1)=132$.
+\end{itemize}
+Finally, the $\F_p$-rational points of $J$ are the kernel of the separable
+isogeny $1-\mathrm{Frob}_p\colon J\to J$, whose degree equals
+$\det(1-\mathrm{Frob}_p\mid V_\ell J)=P_p(1)$, yielding the final column of
+Table~\ref{tab:weil}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:jacobian}}\label{sec:jacobian-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:jacobian}]
+(a) Reducing the coefficients of $P_7(T)=T^4+4T^3+10T^2+28T+49$ modulo $3$
+yields
+\[
+ P_7(T)\equiv T^4+T^3+T^2+T+1=\Phi_5(T)\pmod 3,
+\]
+the $5$-th cyclotomic polynomial. The multiplicative order of $3$ modulo $5$ is
+$4$ (since $3^1\equiv 3$, $3^2\equiv 4$, $3^3\equiv 2$, $3^4\equiv 1\pmod 5$),
+so every root of $\Phi_5$ over $\F_3$ generates $\F_{3^4}$. Thus $\Phi_5(T)$
+is irreducible in $\F_3[T]$. Because $P_7(T)\in\Z[T]$ is monic, any
+nontrivial factorization in $\Q[T]$ would reduce to a nontrivial factorization
+in $\Z[T]$ by Gauss's lemma and hence modulo~$3$, so $P_7(T)$ is irreducible
+in $\Q[T]$.
+
+Suppose $J$ were not $\Q$-simple. By Poincaré's complete reducibility theorem
+(every abelian subvariety of an abelian variety over a field admits an
+isogenous complement), since $\dim J=2$, $J$ would be $\Q$-isogenous to a
+product $E_1\times E_2$ of two elliptic curves $E_1,E_2$ defined over $\Q$.
+Because $J$ has good reduction at $7$, the $\ell$-adic Tate module $V_\ell J$
+($\ell\neq 7$) is unramified at $7$ as a $G_\Q$-representation (the inertia
+group at $7$ acts trivially). Since the $\Q$-isogeny induces a $G_\Q$-equivariant
+isomorphism $V_\ell J \cong V_\ell E_1 \oplus V_\ell E_2$, both $V_\ell E_1$
+and $V_\ell E_2$ are unramified at $7$. By the Néron--Ogg--Shafarevich
+criterion (an abelian variety over $\Q$ has good reduction at a prime $p$ if
+and only if its $\ell$-adic Tate module for $\ell\neq p$ is unramified at $p$),
+$E_1$ and $E_2$ both have good reduction at $7$. Consequently $P_7(T)$ would
+factor in $\Z[T]$ as the product of the two quadratic characteristic
+polynomials of $\mathrm{Frob}_7$ on $V_\ell E_1$ and $V_\ell E_2$,
+contradicting the irreducibility of $P_7(T)$ in $\Q[T]$. Therefore $J$ is
+$\Q$-simple.
+
+(b) When an abelian variety $J/\Q$ has good reduction at an odd prime $p$, the
+kernel of the reduction map $J(\Q_p)\to J(\F_p)$ is isomorphic as a group to
+the $\Z_p$-points of the formal group of $J$ over $\Z_p$, which for $p\ge 3$
+has only $p$-power torsion (every prime-to-$p$ integer is invertible in $\Z_p$).
+Hence reduction modulo $p$ induces an injective homomorphism on the
+prime-to-$p$ torsion subgroup $J(\Q)_{\mathrm{tors}}^{(p')}\hookrightarrow J(\F_p)$.
+Let $\Delta=[\infty_+-\infty_-]\in J(\Q)$, and suppose for contradiction that
+$\Delta$ has finite order $m\in\Z_{\ge 1}$.
+\begin{itemize}
+ \item For any prime $\ell\notin\{5,7,11\}$, $\Delta$ reduces injectively in
+ $J(\F_p)$ at all three primes $p=5,7,11$, so $v_\ell(m)$ is bounded by the
+ $\ell$-adic valuation of $\gcd(28,92,132)=\gcd(4\cdot 7,\;4\cdot 23,\;4\cdot 33)=4$.
+ \item For $\ell\in\{5,11\}$, reduction at $p=7$ is injective on $\ell$-power
+ torsion, and $5\nmid 92$, $11\nmid 92$, so $5\nmid m$ and $11\nmid m$.
+ \item For $\ell=7$, reduction at $p=11$ is injective on $7$-power torsion, and
+ $7\nmid 132$, so $7\nmid m$.
+\end{itemize}
+Hence $m\mid 4$, which means $4\Delta=0$ in $J(\Q)$.
+
+If $4\Delta=0$, there exists a nonzero rational function $\phi\in\Q(H)^\times$
+with divisor $\divi(\phi)=4\infty_+-4\infty_-$. Since $\phi$ has poles only at
+$\infty_-$, it is regular on the affine chart $U_0=\Spec\Q[x,y]/(y^2-S(x))$,
+so we may write
+\[
+ \phi = A(x) + B(x)y \qquad\text{for polynomials } A,B\in\Q[x].
+\]
+Let $\sigma(x,y)=(x,-y)$ be the hyperelliptic involution on $H$ (extending on
+$U_\infty$ to $(t,w)\mapsto (t,-w)$), which exchanges $\infty_+$ and
+$\infty_-$. Then $\sigma^*\phi = A(x)-B(x)y$ has divisor
+$4\infty_--4\infty_+$, so both $\phi$ and $\sigma^*\phi$ have pole order at
+most $4$ at $\infty_+$ and $\infty_-$, and are regular elsewhere. Hence
+$2A(x)=\phi+\sigma^*\phi$ has poles only at $\infty_\pm$ of order at most $4$;
+since $x=1/t$ has simple poles at $\infty_+$ and $\infty_-$, $\deg A\le 4$.
+Similarly, $2B(x)y=\phi-\sigma^*\phi$ has pole order at most $4$ at
+$\infty_\pm$, and since $x^k y = w/t^{k+3}$ has pole order $k+3$ at
+$\infty_\pm$, we obtain $\deg B + 3 \le 4$, giving $\deg B\le 1$, so
+$B(x)=bx+c$ for some $b,c\in\Q$.
+
+Now work in the formal power series ring $\Q[[t]]$ at $\infty_+$, where $t=1/x$
+is a uniformizer, $w=t^3 y$ satisfies $w(0)=1$, and
+\[
+ w^2 = t^6 S(1/t) = 1 + 2t + 2t^2 + t^4 + 2t^5 + 2t^6.
+\]
+Writing $w=1+\sum_{k\ge 1} c_k t^k$, equating coefficients of $t^1,\ldots,t^6$
+in $w^2$ recursively determines
+\begin{align*}
+ 2c_1 &= 2 &&\Longrightarrow c_1=1,\\
+ 2c_2 + 1^2 &= 2 &&\Longrightarrow c_2=\tfrac{1}{2},\\
+ 2c_3 + 2(1)(\tfrac{1}{2}) &= 0 &&\Longrightarrow c_3=-\tfrac{1}{2},\\
+ 2c_4 + 2(1)(-\tfrac{1}{2}) + (\tfrac{1}{2})^2 &= 1 &&\Longrightarrow c_4=\tfrac{7}{8},\\
+ 2c_5 + 2(1)(\tfrac{7}{8}) + 2(\tfrac{1}{2})(-\tfrac{1}{2}) &= 2 &&\Longrightarrow c_5=\tfrac{3}{8},\\
+ 2c_6 + 2(1)(\tfrac{3}{8}) + 2(\tfrac{1}{2})(\tfrac{7}{8}) + (-\tfrac{1}{2})^2 &= 2 &&\Longrightarrow c_6=\tfrac{1}{16}.
+\end{align*}
+Thus at $\infty_+$,
+\[
+ y = x^3 + x^2 + \tfrac{1}{2}x - \tfrac{1}{2} + \tfrac{7}{8}x^{-1}
+     + \tfrac{3}{8}x^{-2} + \tfrac{1}{16}x^{-3} + O(x^{-4})
+ \qquad (x=t^{-1}).
+\]
+Since $\deg A\le 4$, $A(x)$ contributes only powers $t^{-4},t^{-3},t^{-2},t^{-1},t^0$,
+so the coefficients of $t^1=x^{-1}$ and $t^2=x^{-2}$ in $\phi=A(x)+(bx+c)y$
+depend only on $B(x)=bx+c$. Because $\phi$ has a zero of order $4$ at
+$\infty_+$, its coefficients of $t^1$ and $t^2$ must vanish:
+\[
+ \frac{3}{8}b + \frac{7}{8}c = 0,\qquad
+ \frac{1}{16}b + \frac{3}{8}c = 0.
+\]
+The determinant of this $2\times 2$ linear system is
+\[
+ \frac{3}{8}\cdot\frac{3}{8} - \frac{7}{8}\cdot\frac{1}{16}
+ = \frac{9}{64}-\frac{7}{128}=\frac{11}{128}\neq 0,
+\]
+forcing $b=c=0$, hence $B(x)=0$ and $\phi=A(x)$. Yet a nonzero polynomial
+$A(x)\in\Q[x]$ has valuation $-\deg A\le 0$ at $\infty_+$ and therefore cannot
+have a zero of order $4$ at $\infty_+$, a contradiction. Consequently $\Delta$
+has infinite order in $J(\Q)$, and $\operatorname{rank} J(\Q)\ge 1$.
+
+(c) Let $f\colon H\to A$ be any $\Q$-morphism to an abelian variety $A/\Q$
+with $A(\Q)$ finite. Translating $f$ by $-f(\infty_+)$ gives a $\Q$-morphism
+$f_0\colon H\to A$ sending $\infty_+$ to $0\in A(\Q)$. By the Albanese
+universal property of the Jacobian $(J,j)$ (where $j\colon H\hookrightarrow J$
+is the Abel--Jacobi embedding $P\mapsto [P-\infty_+]$, through which every
+$\Q$-morphism $H\to A$ sending $\infty_+$ to $0$ factors uniquely), there is a
+unique $\Q$-homomorphism of abelian varieties $\Psi\colon J\to A$ such that
+$f_0=\Psi\circ j$. If $\Psi$ were nonzero, then in characteristic~$0$ the
+scheme-theoretic kernel $\ker(\Psi)$ is smooth by Cartier's theorem, so its
+identity component $\ker(\Psi)^0$ is an abelian subvariety of $J$ defined over
+$\Q$. By the $\Q$-simplicity of $J$ from part~(a), $\ker(\Psi)^0$ must be $0$
+(it cannot be all of $J$ since $\Psi\neq 0$), which means $\ker(\Psi)$ is
+finite. In that case, $\Psi(\Delta)\in A(\Q)$ would have infinite order
+because $\Delta\in J(\Q)$ has infinite order by part~(b), contradicting the
+finiteness of $A(\Q)$. Therefore $\Psi=0$, so $f_0=0$ and $f$ is constant.
+\end{proof}
+
+\section{Related Work, Prior Curve Records, and Formal Verification}\label{sec:history}
+
+\subsection{Antecedents and database attribution}\label{sec:literature}
+
+\paragraph{Double covers bypassing rank-zero quotients.}
+The strategy of filtering twists of an unramified double cover of a
+hyperelliptic curve against an elliptic curve of rank~$0$ originates with
+Flynn~\cite[Section~6]{Flynn2000}, who treats the genus-$2$ curve
+$y^2=(x^2+1)(x^4+1)$, determines the everywhere locally soluble twists
+$d\in\{1,2\}$, and computes its eight rational points via two rank-$0$ elliptic
+curves. Poonen~\cite[Section~8.3, eq.~(8.3.1)]{Poonen2017} explicitly highlights
+Flynn's example, and in~\cite[Section~7.4 and Remark~7.4.1]{PoonenCurvesNotes}
+writes down the étale double cover and notes that the Jacobian of
+$y^2=(x^2+1)(x^4+1)$ is isogenous over $\Q$ to a product of two rank-$1$
+elliptic curves, so that no direct morphism to a rank-$0$ abelian variety
+exists. Stoll~\cite[Section~6]{Stoll2015Covering} presents the general method
+of factorized double covers and covering collections, and
+Stoll~\cite[Propositions~5.17 and~8.4]{Stoll2007} provides the general theorem
+that descends finite-cover and finite-solvable-cover descent loci from the
+twists back to the base curve (together with the corrections in~\cite{Stoll2017Errata}).
+By contrast, Stoll~\cite[Example~8.7]{Stoll2007} analyzes $y^2=x^6+c$ using a
+direct map from the base curve to an elliptic curve $y^2=x^3+c$, and
+Poonen~\cite{Poonen2005,Poonen2006} studies dominance over $\overline{\Q}$ and
+conjectural Brauer--Manin distributions for curves with no rational points
+without classifying the descent and section sets of $C_m$ or $H$. The present
+work applies this covering mechanism uniformly to the infinite family $C_m$
+($m\ge 1$) with a single surviving twist $d=1$ and pairs it with the
+$\Q$-simple positive-rank genus-$2$ instance $H$.
+
+\paragraph{Prior records of the genus-$2$ curve $H$.}
+Up to the sign-reversal isomorphism $x\mapsto -x$, the sextic
+$S(x)=h(x)g(x)=x^6+2x^5+2x^4+x^2+2x+2$ appears in the small-coefficient
+genus-$2$ dataset of Bruin and Stoll~\cite{BruinStoll2008} (specifically, in
+the unpacked archive \texttt{AllCurves.m} at line~128058 as
+$x^6-2x^5+2x^4+x^2-2x+2$, with \texttt{Solvable.m} at line~43516 recording
+\texttt{Inf} for existence of a rational point at infinity). Because that
+experiment targeted existence of rational points, exhibiting a rational point
+at infinity settled the curve's entry; Stoll's subsequent survey~\cite[Section~7.1]{Stoll2011Survey}
+distinguishes curves with rigorous point enumeration from bounded-search
+entries, and our literature inspection did not locate a published per-curve
+record tying this entry to a full rational-point, finite-descent, and
+section-set classification.
+
+\paragraph{Prior records of the genus-$3$ cover $D_1\to H$.}
+The genus-$3$ cover $D_1$ over $H$ also appears in the database of abelian
+surfaces of small conductor from genus-$3$ double covers compiled by van~Bommel,
+Maistret, Shi, and Sutherland~\cite{vanBommelEtAl2026}. To make the
+identification explicit, on $D_1$ over $H$ we have
+$u^2=(x+1)^2+1$, so $(u+x+1)(u-x-1)=1$. Setting $a=u+x+1$ gives $u-x-1=1/a$,
+whence
+\[
+ x=\frac{a^2-2a-1}{2a}=\frac{a-1/a}{2}-1,\qquad
+ u=\frac{a^2+1}{2a}.
+\]
+Setting $w=4a^2 v$ turns $v^2=x^4+1$ into
+\begin{equation}\label{eq:sutherland-sextic}
+ w^2 = G(a) = (a^2-2a-1)^4+16a^4
+     = 1+8a+20a^2+8a^3-10a^4-8a^5+20a^6-8a^7+a^8.
+\end{equation}
+In the unpacked file \texttt{hyp\_prym\_output.txt.gz} of~\cite{vanBommelEtAl2026}
+(commit~\texttt{221e74b7}), line~20843 records the genus-$3$ model $z^2+k(a)z=f(a)$
+with ascending coefficient lists
+\[
+ f=[0,2,5,2,-3,-2,5,-2],\qquad k=[1,0,0,0,1]
+\]
+(line~20842 records the isomorphic model under $a\mapsto -a$), together with the
+elliptic curve Weierstrass coefficients $[0,0,0,-4,0]$, matching
+$E\colon Y^2=X^3-4X$. Direct expansion confirms $4f(a)+k(a)^2=G(a)$, so the
+substitution $w=2z+k(a)$ identifies their genus-$3$ curve with $D_1$ over $H$.
+Under the $(a,w)$ coordinates, the map $q\colon D_1\to B$ is
+$x=\frac{1}{2}(a-1/a)-1$, $v=w/(4a^2)$, the involution
+$(a,w)\mapsto (-1/a,w/a^4)$ sends $(x,u,v)\mapsto (x,-u,v)$, and composing with
+the hyperelliptic involution $(a,w)\mapsto (a,-w)$ gives
+$(a,w)\mapsto (-1/a,-w/a^4)$, which corresponds to the covering involution
+$\iota(x,u,v)=(x,-u,-v)$ of $D_1\to H$. Our proofs of
+Theorems~\ref{thm:unconditional}--\ref{thm:sections-conditional} do not use the
+associated Galois-representation conductors or root numbers tabulated
+in~\cite{vanBommelEtAl2026}.
+
+\paragraph{Scope and novelty boundary.}
+Our search covered both the factorized and expanded forms of $f_m g$ and $hg$,
+the $m=1$ sextic factor, the $x\mapsto -x$ representative of $H$, and the
+literature on quartic targets, étale double covers, finite descent, and the
+section conjecture. While equivalent models or unindexed point lists could
+exist outside the surveyed literature and archives, we located no prior proof
+determining the complete finite-descent loci and section sets for the entire
+family $C_m$ ($m\ge 1$) or for the genus-$2$ curve $H$ together with its
+$\Q$-simplicity and positive-rank verification. The general global section
+conjecture over $\Q$ (for curves whose finite-cover descent locus is not yet
+known to equal $X(\Q)$) remains open and lies beyond the scope of the present
+examples.
+
+\subsection{Machine-checked formalization and verification boundaries}\label{sec:lean}
+
+The mathematical proofs in Sections~\ref{sec:geometry}--\ref{sec:jacobian} are
+accompanied by a Lean~4 formalization in the companion repository
+\begin{center}
+\url{https://github.com/crabsatellite/section-descent-quartic-covers}
+\end{center}
+targeting Lean~\texttt{4.34.1} and Mathlib (commit~\texttt{d13f23b723b8}). To keep
+verification boundaries transparent, we distinguish three tiers:
+\begin{enumerate}
+ \item \emph{Zero-axiom kernel reduction}: closed finite-field computations
+ proved by kernel \texttt{decide} with an empty axiom list (\texttt{[]}).
+ \item \emph{Kernel-checked proofs}: theorems proved from Lean's three standard
+ foundational axioms (\texttt{propext}, \texttt{Classical.choice}, and
+ \texttt{Quot.sound}) and replayed under \texttt{--trust=0} and
+ \texttt{leanchecker --fresh}.
+ \item \emph{Reference-gated endpoints}: theorems in
+ \texttt{SectionQuarticReferenceGate.lean} deduced from typed interfaces in
+ \texttt{SectionQuarticReferenceStatements.lean} (which itself declares zero
+ axioms) via seven isolated reference axioms, cleanly separated into
+ published theorems (including Stoll's 2017 errata) and the single unrefereed
+ local $p$-adic preprint~\cite{OpenAI2026PadicSection}.
+\end{enumerate}
+
+In \texttt{SectionQuarticCounts.lean}, the three point-count pairs
+$(6,30)$, $(12,54)$, and $(12,142)$ at $p=5,7,11$ are checked with zero axioms.
+Across the four kernel-only modules indexed in Table~\ref{tab:lean-map},
+49~endpoints are verified using only the three standard axioms:
+the elementary coprime-numerator classification of affine rational points on
+$C_m$ (consuming Mathlib's infinite descent theorem \texttt{not\_fermat\_42}),
+the B\'ezout identities and complex separability of $f_m$, the projective
+cover models $D_d\to X$ with free deck involution and rational-point sets
+$C_m(\Q)$, $H(\Q)$, $D_1(\Q)$, $B(\Q)$, $E(\Q)$, the Prym genus-$3$ identity
+of~\eqref{eq:sutherland-sextic}, the global twist sieve over $\Q^\times$
+(via $d<0$ at $\R$ and $p\mid d$ at primes $p$, together with the $2$-adic
+$d=-1$ obstruction and the $p=3$, $\epsilon=2$ witness), Tunnell's exponent
+count $b(1)=1\neq 0$, the Frobenius polynomials $P_5,P_7,P_{11}$, the mod-$3$
+cyclotomic irreducibility of $P_7$, the torsion bound $m\mid 4$, and the
+order-$4$ Laurent obstruction with determinant $11/128$. The standalone
+Python~3 script \texttt{section-\allowbreak quartic-\allowbreak check.py}
+(standard library only) independently cross-checks the point counts, Weil
+polynomials, modular arithmetic, and rational Laurent coefficients.
+
+External theorems that are proved or cited at the mathematical level in
+Sections~\ref{sec:geometry}--\ref{sec:jacobian} (including the
+scheme-theoretic gluing and fundamental exact sequence, Tunnell's
+theorem~\cite{Tunnell1983}, Gross--Zagier--Kolyvagin~\cite{GrossZagier1986,Kolyvagin1990},
+Stoll's finite-descent criteria~\cite{Stoll2007,Stoll2017Errata},
+Harari--Stix~\cite{HarariStix2012} and Stix's finite-support
+theorem~\cite{Stix2015}, and the local $p$-adic section theorem
+of~\cite{OpenAI2026PadicSection}) are not re-proved from scheme foundations in
+Lean; instead, \texttt{SectionQuarticReferenceGate.lean} encodes them as seven
+explicit reference axioms and verifies 12~derived endpoints in three strict
+reference sub-tiers (none of the Theorem~\ref{thm:unconditional} finite-descent or
+Selmer-section endpoints depend on~\cite{OpenAI2026PadicSection}; in the
+preprint-gated sub-tier,
+Proposition~8.1 and Theorem~8.2 of~\cite{OpenAI2026PadicSection} over $\Q$ are
+deduced inside Lean from its Theorem~1.1). In addition, the general
+$2$-adic unit condition $d\equiv 1\pmod 8$ and the general odd-prime $p^{2r+1}$
+Hensel criterion of Proposition~\ref{prop:local-twists}(d)--(e) are proved on
+paper in Section~\ref{sec:local} (the Lean twist sieve establishes global
+$d=1$ uniqueness directly from the real and $p\mid d$ obstructions).
+Table~\ref{tab:lean-map} indexes the modules and key declarations.
+
+\begin{table}[htbp]
+\centering
+\caption{Correspondence between paper results and Lean~4.34.1 declarations in \texttt{crabsatellite/section-descent-quartic-covers}.}
+\label{tab:lean-map}
+\small
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.28\textwidth} >{\raggedright\arraybackslash}p{0.43\textwidth} @{}}
+\toprule
+Paper statement & Lean module (axiom tier) & Key declarations \\
+\midrule
+Lemma~\ref{lem:weil} finite-field point counts $(N_1,N_2)$ &
+\texttt{Section\allowbreak Quartic\allowbreak Counts.lean}\newline (zero axioms, \texttt{[]}) &
+\texttt{counts5}, \texttt{counts7}, \texttt{counts11} \\
+\addlinespace
+Direct affine classification of $C_m(\Q)$ (Thm.~\ref{thm:unconditional}(a)) &
+\texttt{Section\allowbreak Quartic.lean}\newline (kernel-only) &
+\texttt{primitive\_\allowbreak numerator\_\allowbreak zero}, \texttt{affine\_\allowbreak points} \\
+\addlinespace
+Lemma~\ref{lem:separable}, Prop.~\ref{prop:covers}, Lemma~\ref{lem:B-to-E}(a)--(b), Thm.~\ref{thm:unconditional}(a), \eqref{eq:sutherland-sextic} &
+\texttt{Section\allowbreak Quartic\allowbreak Models.lean}\newline (kernel-only) &
+\texttt{bezout\_\allowbreak f\_\allowbreak g}, \texttt{fPoly\_\allowbreak no\_\allowbreak multiple\_\allowbreak complex\_\allowbreak root}, \texttt{piCover\_\allowbreak maps\_\allowbreak Cm}, \texttt{deckInv\_\allowbreak fixed\_\allowbreak point\_\allowbreak free\_\allowbreak Cm}, \texttt{Cm\_\allowbreak rational\_\allowbreak points}, \texttt{H\_\allowbreak rational\_\allowbreak points}, \texttt{B\_\allowbreak rational\_\allowbreak points}, \texttt{E\_\allowbreak rational\_\allowbreak points}, \texttt{prym\_\allowbreak to\_\allowbreak D1\_\allowbreak H} \\
+\addlinespace
+Prop.~\ref{prop:local-twists}(a)--(c), (f) global twist sieve &
+\texttt{Section\allowbreak Quartic\allowbreak TwistSieve.lean}\newline (kernel-only) &
+\texttt{Dd\_\allowbreak Cm\_\allowbreak real\_\allowbreak pos}, \texttt{Dd\_\allowbreak H\_\allowbreak real\_\allowbreak pos}, \texttt{Dd\_\allowbreak Cm\_\allowbreak padic\_\allowbreak empty\_\allowbreak of\_\allowbreak prime\_\allowbreak dvd\_\allowbreak sqfree}, \texttt{Cm\_\allowbreak twist\_\allowbreak everywhere\_\allowbreak locally\_\allowbreak solvable\_\allowbreak iff\_\allowbreak isSquare}, \texttt{CoverAdelicCm\_\allowbreak empty\_\allowbreak of\_\allowbreak not\_\allowbreak isSquare}, \texttt{CoverAdelicH\_\allowbreak empty\_\allowbreak of\_\allowbreak not\_\allowbreak isSquare} \\
+\addlinespace
+Lemma~\ref{lem:B-to-E}(c) $b(1)=1$, Lemma~\ref{lem:weil} $P_p(T)$, Thm.~\ref{thm:jacobian} arithmetic &
+\texttt{Section\allowbreak Quartic\allowbreak Jacobian.lean}\newline (kernel-only) &
+\texttt{tunnell\_\allowbreak b1\_\allowbreak ne\_\allowbreak zero}, \texttt{weilPoly\_\allowbreak 5\_\allowbreak from\_\allowbreak counts}, \texttt{weilPoly\_\allowbreak 7\_\allowbreak from\_\allowbreak counts}, \texttt{weilPoly\_\allowbreak 11\_\allowbreak from\_\allowbreak counts}, \texttt{P7\_\allowbreak irreducible\_\allowbreak rat}, \texttt{torsion\_\allowbreak order\_\allowbreak dvd\_\allowbreak four}, \texttt{laurent\_\allowbreak det\_\allowbreak eq}, \texttt{no\_\allowbreak order\_\allowbreak four\_\allowbreak laurent\_\allowbreak obstruction} \\
+\addlinespace
+External theorem interfaces &
+\texttt{Section\allowbreak Quartic\allowbreak Reference\allowbreak Statements.lean}\newline (zero axioms) &
+\texttt{Smooth\allowbreak Curve\allowbreak Etale\allowbreak Setup}, \texttt{Tunnell1983\allowbreak Even\allowbreak Statement}, \texttt{Stoll2007\allowbreak Thm86\allowbreak Errata2017\allowbreak Statement}, \texttt{Stoll2007\allowbreak Prop517\allowbreak Errata2017\allowbreak Statement}, \texttt{HarariStix\allowbreak Selmer\allowbreak Statement}, \texttt{Atlas45\allowbreak Padic\allowbreak Section\allowbreak Statement} \\
+\addlinespace
+Thm.~\ref{thm:unconditional}(b)--(c) (published + errata gates); Thm.~\ref{thm:sections-conditional} (adds preprint gate) &
+\texttt{Section\allowbreak Quartic\allowbreak Reference\allowbreak Gate.lean}\newline (reference-gated) &
+\texttt{E2\_\allowbreak analytic\_\allowbreak rank\_\allowbreak zero\_\allowbreak sha\_\allowbreak finite\_\allowbreak refGated}, \texttt{Cm\_\allowbreak finite\_\allowbreak descent\_\allowbreak fcov\_\allowbreak refGated}, \texttt{H\_\allowbreak finite\_\allowbreak descent\_\allowbreak fcov\_\allowbreak refGated}, \texttt{Cm\_\allowbreak selmer\_\allowbreak sections\_\allowbreak bijective\_\allowbreak refGated}, \texttt{H\_\allowbreak selmer\_\allowbreak sections\_\allowbreak bijective\_\allowbreak refGated}, \texttt{Cm\_\allowbreak all\_\allowbreak sections\_\allowbreak bijective\_\allowbreak refGated}, \texttt{H\_\allowbreak all\_\allowbreak sections\_\allowbreak bijective\_\allowbreak refGated} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{AI assistance}
+
+During the preparation of this work, the author used an author-developed local
+implementation of the Proof Engine framework for AI-assisted mathematical
+research. The implementation operates through replaceable AI-agent and harness
+components; the initial argument verification, computational checks, and
+initial Lean formalization used OpenAI Codex, and the expanded Lean
+formalization, self-contained exposition, review checks, and manuscript editing
+used Google Antigravity. The proof-development framework is described in
+\emph{Proof Engine Infrastructure}~\cite{LiProofEngine2026}, and the
+project-level research method is described in \emph{Proof Engine
+2.0}~\cite{LiProofEngineTwo2026}. The author reviewed and edited the resulting
+material and assumes full responsibility for the definitions, statements,
+proofs, citations, code, and exposition.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}
