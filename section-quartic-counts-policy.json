@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "receipt_id": "section-quartic-counts",
+  "trust_mode": "kernel-only",
+  "attestation_class": "current-only",
+  "receipt_path": "section-quartic-counts-receipt.json",
+  "input_globs": [
+    "SectionQuarticCounts.lean",
+    "lean-toolchain",
+    "lakefile.toml",
+    "lake-manifest.json",
+    "section-quartic-kernel-check.py"
+  ],
+  "bind_git_head": true,
+  "kernel_contract": {
+    "trust_zero": true,
+    "endpoint_declarations": [
+      "SectionQuarticCounts.counts5",
+      "SectionQuarticCounts.counts7",
+      "SectionQuarticCounts.counts11"
+    ],
+    "allowed_axioms": []
+  },
+  "command": {
+    "argv": ["python", "-B", "section-quartic-kernel-check.py", "--mode", "counts-zero-axiom"],
+    "cwd": ".",
+    "required_output_tokens": [
+      "audited=SectionQuarticCounts.counts5",
+      "audited=SectionQuarticCounts.counts7",
+      "audited=SectionQuarticCounts.counts11",
+      "section_quartic_counts_fresh_replay=passed"
+    ],
+    "forbidden_output_tokens": ["sorryAx", "uses 'sorry'", "leanchecker found a problem", "error:"]
+  }
+}

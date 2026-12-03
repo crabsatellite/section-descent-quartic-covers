@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "receipt_id": "section-quartic-reference-gated",
+  "trust_mode": "deterministic-command",
+  "attestation_class": "current-only",
+  "receipt_path": "section-quartic-refgated-receipt.json",
+  "input_globs": [
+    "SectionQuarticCounts.lean",
+    "SectionQuartic.lean",
+    "SectionQuarticModels.lean",
+    "SectionQuarticTwistSieve.lean",
+    "SectionQuarticJacobian.lean",
+    "SectionQuarticReferenceStatements.lean",
+    "SectionQuarticReferenceGate.lean",
+    "section-quartic-reference-gates.json",
+    "section-quartic-reference-gate-evidence.json",
+    "lean-toolchain",
+    "lakefile.toml",
+    "lake-manifest.json",
+    "section-quartic-kernel-check.py"
+  ],
+  "bind_git_head": true,
+  "command": {
+    "argv": ["python", "-B", "section-quartic-kernel-check.py", "--mode", "reference-gated"],
+    "cwd": ".",
+    "required_output_tokens": [
+      "reference_gate_verified=RG-POONEN-STOLL-HYPERELLIPTIC-DOUBLE-COVER",
+      "reference_gate_verified=RG-TUNNELL-1983-THM-EVEN",
+      "reference_gate_verified=RG-GZK-MODULARITY-ANALYTIC-RANK-ZERO",
+      "reference_gate_verified=RG-STOLL-2007-THM-8-6-ERRATA-2017",
+      "reference_gate_verified=RG-STOLL-2007-PROP-5-17-ERRATA-2017",
+      "reference_gate_verified=RG-HARARI-STIX-2012-STIX-2015-SELMER",
+      "reference_gate_verified=RG-ATLAS45-2026-PADIC-SECTION-THM-1-1",
+      "audited=SectionQuarticReferenceGate.E2_analytic_rank_zero_sha_finite_refGated",
+      "audited=SectionQuarticReferenceGate.D1_Cm_descent_eq_rational_refGated",
+      "audited=SectionQuarticReferenceGate.D1_H_descent_eq_rational_refGated",
+      "audited=SectionQuarticReferenceGate.Cm_finite_descent_fsol_refGated",
+      "audited=SectionQuarticReferenceGate.Cm_finite_descent_fcov_refGated",
+      "audited=SectionQuarticReferenceGate.H_finite_descent_fsol_refGated",
+      "audited=SectionQuarticReferenceGate.H_finite_descent_fcov_refGated",
+      "audited=SectionQuarticReferenceGate.Cm_selmer_sections_bijective_refGated",
+      "audited=SectionQuarticReferenceGate.H_selmer_sections_bijective_refGated",
+      "audited=SectionQuarticReferenceGate.atlas45_global_criterion_over_Q_refGated",
+      "audited=SectionQuarticReferenceGate.Cm_all_sections_bijective_refGated",
+      "audited=SectionQuarticReferenceGate.H_all_sections_bijective_refGated",
+      "section_quartic_refgated_fresh_replay=passed"
+    ],
+    "forbidden_output_tokens": ["sorryAx", "uses 'sorry'", "leanchecker found a problem", "error:"]
+  }
+}

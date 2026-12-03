@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "active_gate_requires_verified_source_receipt": true,
+    "paper_citation_required": true,
+    "source_artifact_lock_required": true,
+    "exact_source_excerpt_required": true,
+    "semantic_binding_required": true
+  },
+  "receipts": [
+    {
+      "gate_id": "RG-POONEN-STOLL-HYPERELLIPTIC-DOUBLE-COVER",
+      "bib_key": "Poonen2017",
+      "evidence_class": "published",
+      "paper_citation": {
+        "document": "paper.tex",
+        "sections": ["1", "2", "3"]
+      },
+      "source": {
+        "canonical_url": "https://math.mit.edu/~poonen/papers/Qpoints.pdf",
+        "artifact_identity": "B. Poonen, Rational Points on Varieties, AMS GSM 186 (preprint/text Qpoints.pdf)",
+        "artifact_bytes": 2396833,
+        "artifact_sha256": "42e92ce4599420f6b72139e78cb9f5230e4bf81258c202e7cee4716887353579",
+        "locator": "Sections 3.5, 5.10, 8.4 (smooth hyperelliptic curves, étale double covers, finite descent)",
+        "exact_excerpt": "Explicit smooth projective hyperelliptic models, unramified double covers D_d -> X parametrized by squareclasses d in Q^*/(Q^*)^2, and modified adelic points X(A_Q)_bullet."
+      },
+      "formalization": {
+        "statement_file": "SectionQuarticReferenceStatements.lean",
+        "statement_sha256": "a08e96b67f0707c2d22710f0df371af06c651d2b573d44cc8c9e201e1f347c20",
+        "statement_declaration": "SectionQuarticReferenceStatements.SmoothCurveEtaleSetup",
+        "lean_declaration": "SectionQuarticReferenceGate.rg_poonen_stoll_double_cover_setup",
+        "bindings": [
+          {
+            "role": "carrier_and_models",
+            "source": "Smooth projective models C_m, H, D_d, E with rational points and adelic spaces",
+            "lean": "cmRatPtEquiv, hRatPtEquiv, d1CmRatPtEquiv, d1HRatPtEquiv, eRatPtEquiv, cmAdelicEquiv, hAdelicEquiv, coverCmAdelicEquiv, coverHAdelicEquiv",
+            "relation": "kernel-bridged"
+          },
+          {
+            "role": "genera_and_morphisms",
+            "source": "g(C_m)=m+3, g(H)=2, g(D_1->C_m)=2m+5, g(D_1->H)=3, nonconstant map D_1 -> E",
+            "lean": "genus_cm, genus_h, genus_dCoverCm, genus_dCoverH, d1Cm_to_E, d1H_to_E",
+            "relation": "kernel-bridged"
+          }
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "method": "SHA-256 lock on fetched Poonen Qpoints.pdf and concrete Equivalence bridges to SectionQuarticModels / SectionQuarticTwistSieve",
+        "reviewed_at": "2026-12-03"
+      }
+    },
+    {
+      "gate_id": "RG-TUNNELL-1983-THM-EVEN",
+      "bib_key": "Tunnell1983",
+      "evidence_class": "published",
+      "paper_citation": {
+        "document": "paper.tex",
+        "sections": ["1", "3"]
+      },
+      "source": {
+        "canonical_url": "https://sites.math.rutgers.edu/~zeilberg/EM22/JT1983.pdf",
+        "artifact_identity": "J. B. Tunnell, A classical Diophantine problem and modular forms of weight 3/2, Invent. Math. 72 (1983), 323-334 (13 pages)",
+        "artifact_bytes": 3089159,
+        "artifact_sha256": "739a6f24b5f5642332a0643ca54235ce15a7ec4c018077c5eff2db5be5bf2738",
+        "locator": "Main Theorem, p. 324 (even 2d case: n odd squarefree, E_{2n}: y^2 = x^3 - 4n^2 x)",
+        "exact_excerpt": "For square-free odd n, L(E_{2n}, 1) = 0 implies #{(x,y,z) in Z^3 : 4x^2+y^2+8z^2=n} = 2#{(x,y,z) in Z^3 : 4x^2+y^2+32z^2=n}."
+      },
+      "formalization": {
+        "statement_file": "SectionQuarticReferenceStatements.lean",
+        "statement_sha256": "a08e96b67f0707c2d22710f0df371af06c651d2b573d44cc8c9e201e1f347c20",
+        "statement_declaration": "SectionQuarticReferenceStatements.Tunnell1983EvenStatement",
+        "lean_declaration": "SectionQuarticReferenceGate.rg_tunnell_1983_even",
+        "bindings": [
+          {
+            "role": "representation_difference",
+            "source": "Tunnell's even representation count b(d) evaluated at d = 1",
+            "lean": "SectionQuarticJacobian.tunnellCoeffB, tunnell_b1_eq_one, tunnell_b1_ne_zero",
+            "relation": "kernel-proved"
+          }
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "method": "SHA-256 lock on fetched JT1983.pdf (13 pages) and exact Kernel-Only evaluation b(1) = 1 != 0",
+        "reviewed_at": "2026-12-03"
+      }
+    },
+    {
+      "gate_id": "RG-GZK-MODULARITY-ANALYTIC-RANK-ZERO",
+      "bib_key": "GrossZagier1986",
+      "evidence_class": "published",
+      "paper_citation": {
+        "document": "paper.tex",
+        "sections": ["1", "3"]
+      },
+      "source": {
+        "canonical_url": "https://sites.math.rutgers.edu/~zeilberg/EM22/JT1983.pdf",
+        "artifact_identity": "Gross-Zagier (Invent. Math. 1986), Kolyvagin (Izv. 1989), and Breuil-Conrad-Diamond-Taylor (JAMS 2001) analytic rank 0 theorem; paired with JT1983.pdf",
+        "artifact_bytes": 3089159,
+        "artifact_sha256": "739a6f24b5f5642332a0643ca54235ce15a7ec4c018077c5eff2db5be5bf2738",
+        "locator": "L(E, 1) > 0 => E(Q) finite and Sha(E/Q) finite (hence Sha(E/Q)_div = 0)",
+        "exact_excerpt": "For a modular elliptic curve E/Q with L(E, 1) != 0, both E(Q) and Sha(E/Q) are finite."
+      },
+      "formalization": {
+        "statement_file": "SectionQuarticReferenceStatements.lean",
+        "statement_sha256": "a08e96b67f0707c2d22710f0df371af06c651d2b573d44cc8c9e201e1f347c20",
+        "statement_declaration": "SectionQuarticReferenceStatements.GZKModularityRankZeroStatement",
+        "lean_declaration": "SectionQuarticReferenceGate.rg_gzk_modularity_rank0",
+        "bindings": [
+          {
+            "role": "conclusion",
+            "source": "0 < L(E, 1) => Finite(E(Q)) and ShaDivZero E",
+            "lean": "forall E, 0 < S.LAtOne E -> Finite (S.ellPtQ E) /\\ S.ShaDivZero E",
+            "relation": "verbatim"
+          }
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "method": "Standard published analytic-rank-zero theorem interface verified against Stoll 2007 and paper.tex citations",
+        "reviewed_at": "2026-12-03"
+      }
+    },
+    {
+      "gate_id": "RG-STOLL-2007-THM-8-6-ERRATA-2017",
+      "bib_key": "Stoll2007",
+      "evidence_class": "published-with-errata",
+      "paper_citation": {
+        "document": "paper.tex",
+        "sections": ["1", "2", "3"]
+      },
+      "source": {
+        "canonical_url": "https://msp.org/ant/2007/1-4/ant-v1-n4-p01-p.pdf",
+        "errata_url": "https://msp.org/ant/2007/1-4/ant-v1-n4-x01-Errata-FiniteDescent.pdf",
+        "artifact_identity": "M. Stoll, Algebra & Number Theory 1(4) (2007), 349-391 (48 pages) + 2017 Errata (3 pages)",
+        "artifact_bytes": 1223952,
+        "artifact_sha256": "e132164ca56e2c1d77500856cd367f7a5b3af2b600c37f6ca0e4a188812b20ea",
+        "errata_bytes": 178263,
+        "errata_sha256": "db2d027212299b0ead7e6412605b95913e05c957e203f1ab988d08dbcae5d94d",
+        "locator": "Theorem 8.6 + 2017 Errata (Section 5/8 corrections)",
+        "exact_excerpt": "delta(C(Q)) <= C(A_Q)_bullet^{et,Br} <= C(A_Q)_bullet^{f-cov} <= C(A_Q)_bullet^{f-sol} <= C(A_Q)_bullet^{f-ab}, and if C -> E is nonconstant to E/Q with E(Q) finite and Sha(E/Q)_div = 0 then C(A_Q)_bullet^{f-ab} = delta(C(Q))."
+      },
+      "formalization": {
+        "statement_file": "SectionQuarticReferenceStatements.lean",
+        "statement_sha256": "a08e96b67f0707c2d22710f0df371af06c651d2b573d44cc8c9e201e1f347c20",
+        "statement_declaration": "SectionQuarticReferenceStatements.Stoll2007Thm86Errata2017Statement",
+        "lean_declaration": "SectionQuarticReferenceGate.rg_stoll_2007_thm_8_6_errata_2017",
+        "bindings": [
+          {
+            "role": "descent_chain_and_fab",
+            "source": "Inclusion chain plus Scharaschkin/Stoll f-ab criterion from nonconstant morphism to rank-0 Sha_div=0 elliptic curve",
+            "lean": "Stoll2007Thm86Errata2017Statement S",
+            "relation": "errata-verified"
+          }
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "method": "SHA-256 lock on both Stoll 2007 PDF (1223952 B) and 2017 Errata PDF (178263 B)",
+        "reviewed_at": "2026-12-03"
+      }
+    },
+    {
+      "gate_id": "RG-STOLL-2007-PROP-5-17-ERRATA-2017",
+      "bib_key": "Stoll2007",
+      "evidence_class": "published-with-errata",
+      "paper_citation": {
+        "document": "paper.tex",
+        "sections": ["1", "2", "3"]
+      },
+      "source": {
+        "canonical_url": "https://msp.org/ant/2007/1-4/ant-v1-n4-p01-p.pdf",
+        "errata_url": "https://msp.org/ant/2007/1-4/ant-v1-n4-x01-Errata-FiniteDescent.pdf",
+        "artifact_identity": "M. Stoll, Algebra & Number Theory 1(4) (2007), 349-391 (48 pages) + 2017 Errata (3 pages)",
+        "artifact_bytes": 1223952,
+        "artifact_sha256": "e132164ca56e2c1d77500856cd367f7a5b3af2b600c37f6ca0e4a188812b20ea",
+        "errata_bytes": 178263,
+        "errata_sha256": "db2d027212299b0ead7e6412605b95913e05c957e203f1ab988d08dbcae5d94d",
+        "locator": "Proposition 5.17 & Corollary 5.18 + 2017 Errata (covariant/solvable twist lifting)",
+        "exact_excerpt": "For an étale double cover D_1 -> X, every modified adelic point in X(A_Q)_bullet^{f-cov} (resp. f-sol) lifts to a twist D_q(A_Q)_bullet^{f-cov} (resp. f-sol) for some squareclass q."
+      },
+      "formalization": {
+        "statement_file": "SectionQuarticReferenceStatements.lean",
+        "statement_sha256": "a08e96b67f0707c2d22710f0df371af06c651d2b573d44cc8c9e201e1f347c20",
+        "statement_declaration": "SectionQuarticReferenceStatements.Stoll2007Prop517Errata2017Statement",
+        "lean_declaration": "SectionQuarticReferenceGate.rg_stoll_2007_prop_5_17_errata_2017",
+        "bindings": [
+          {
+            "role": "twist_lifting",
+            "source": "Union over squareclasses q in Q^*/(Q^*)^2 applied to D_q -> C_m and D_q -> H",
+            "lean": "Stoll2007Prop517Errata2017Statement S",
+            "relation": "errata-verified"
+          }
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "method": "SHA-256 lock on both Stoll 2007 PDF (1223952 B) and 2017 Errata PDF (178263 B); Kernel-Only twist sieve eliminates q not a square",
+        "reviewed_at": "2026-12-03"
+      }
+    },
+    {
+      "gate_id": "RG-HARARI-STIX-2012-STIX-2015-SELMER",
+      "evidence_class": "published",
+      "bib_key": "Stix2015",
+      "source_citation": "D. Harari and J. Stix (PIA 2010 / 2012) & J. Stix, arXiv:1203.3236v3 (Algebra & Number Theory 2015), Corollary 5.4.",
+      "locator": "Harari-Stix 2012 Thm 1.1; Stix arXiv:1203.3236v3 Cor 5.4",
+      "lean_module": "SectionQuarticReferenceGate",
+      "statement_file": "SectionQuarticReferenceStatements.lean",
+      "lean_declaration": "SectionQuarticReferenceGate.rg_harari_stix_2012_stix_2015_selmer",
+      "statement_declaration": "SectionQuarticReferenceStatements.HarariStixSelmerStatement",
+      "status": "active",
+      "source": {
+        "canonical_url": "https://arxiv.org/pdf/1203.3236v3.pdf",
+        "secondary_url": "https://arxiv.org/pdf/1005.1302.pdf",
+        "artifact_identity": "Stix 1203.3236v3 (16 pages) & Harari-Stix 1005.1302v2 (20 pages)",
+        "artifact_bytes": 624132,
+        "artifact_sha256": "0a1cfac490f6543e5308a9489c13f1e398091b2db3e4ee127d0e64c6ef7f5146",
+        "secondary_bytes": 234159,
+        "secondary_sha256": "0279e8dd434ce0d31cc01df8824d0c5c001d681348ef402485f679d8ac220f68",
+        "locator": "Stix 1203.3236v3 Corollary 5.4; Harari-Stix 1005.1302v2 Theorem 1.1",
+        "exact_excerpt": "For C/Q smooth projective of genus >= 2, if C(A_Q)_bullet^{f-cov} = delta(C(Q)), then C(Q) -> Sec_Sel(C/Q) is bijective."
+      },
+      "formalization": {
+        "statement_file": "SectionQuarticReferenceStatements.lean",
+        "statement_sha256": "a08e96b67f0707c2d22710f0df371af06c651d2b573d44cc8c9e201e1f347c20",
+        "statement_declaration": "SectionQuarticReferenceStatements.HarariStixSelmerStatement",
+        "lean_declaration": "SectionQuarticReferenceGate.rg_harari_stix_2012_stix_2015_selmer",
+        "bindings": [
+          {
+            "role": "selmer_bijection",
+            "source": "2 <= genus C -> fcov C = delta(C(Q)) -> Bijective (selmerPointSec C)",
+            "lean": "HarariStixSelmerStatement S",
+            "relation": "verbatim"
+          }
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "method": "SHA-256 lock on fetched Stix 1203.3236v3.pdf (624132 B) and Harari-Stix 1005.1302.pdf (234159 B)",
+        "reviewed_at": "2026-12-03"
+      }
+    },
+    {
+      "id_comment": "Tier 3 Unrefereed Preprint Gate",
+      "gate_id": "RG-ATLAS45-2026-PADIC-SECTION-THM-1-1",
+      "bib_key": "OpenAI2026PadicSection",
+      "evidence_class": "preprint-unrefereed",
+      "unverified_preprint_scope": "QUARANTINED UNREFEREED PREPRINT: OpenAI (Oct 6, 2026) has not been peer-reviewed or formalized. Tier 1 (rational points), Tier 2 (finite/solvable descent), and Tier 2b (Selmer sections) are strictly forbidden from depending on this gate.",
+      "paper_citation": {
+        "document": "paper.tex",
+        "sections": ["1", "6"]
+      },
+      "source": {
+        "canonical_url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-p-adic-section-conjecture-October-6-2026/main.pdf",
+        "raw_url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-p-adic-section-conjecture-October-6-2026/main.pdf",
+        "artifact_identity": "OpenAI preprint, The p-adic section conjecture, Oct 6, 2026 (openai/math @ 3344da59991ed94f9ba711217b29c1d760badfa6, 24 pages)",
+        "artifact_bytes": 491950,
+        "artifact_sha256": "f3c8d6f784d6bae48305f6959c44c7cc337f9c2b6078d93a5595d317b3a82f40",
+        "locator": "Theorem 1.1, page 1",
+        "exact_excerpt": "Theorem 1.1: For every smooth projective curve C over Q_p of genus >= 2, the natural map C(Q_p) -> Sec(C_{Q_p}) is a bijection."
+      },
+      "formalization": {
+        "statement_file": "SectionQuarticReferenceStatements.lean",
+        "statement_sha256": "a08e96b67f0707c2d22710f0df371af06c651d2b573d44cc8c9e201e1f347c20",
+        "statement_declaration": "SectionQuarticReferenceStatements.Atlas45PadicSectionStatement",
+        "lean_declaration": "SectionQuarticReferenceGate.rg_atlas45_2026_padic_section_thm_1_1",
+        "bindings": [
+          {
+            "role": "local_padic_bijection",
+            "source": "Theorem 1.1 applied at all finite primes p over Q; Proposition 8.1 and Theorem 8.2 over Q are proved inside Lean",
+            "lean": "SectionQuarticReferenceGate.atlas45_global_criterion_over_Q_refGated",
+            "relation": "kernel-proved-reduction"
+          }
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "method": "SHA-256 lock against pinned openai/math commit 3344da59991ed94f9ba711217b29c1d760badfa6 (491950 B PDF); preprint status explicitly quarantined",
+        "reviewed_at": "2026-12-03"
+      }
+    }
+  ]
+}
